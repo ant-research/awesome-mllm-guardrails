@@ -48,6 +48,7 @@ Awesome MLLM/LLM Guardrails 是一个面向大语言模型与多模态大模型�
 | Benchmark | Paper | Venue & Year | Modality | Description / Highlights | Links |
 | :-------- | :--- | :----------- | :------- | :----------------------- | :---- |
 | **Decision Models as Guardrails** | - | raxIT Labs 2026 | `[T]` | 开放基准，在 8 个用例、约 10K 条相同检查上评测 19 个护栏系统（18 个决策模型，如 Jev、Clef、Perplexity 与 OpenAI Decisions API、Strands Deciders，以及 Amazon Bedrock Guardrails），按准确率与成本打分 | [Dataset](https://huggingface.co/datasets/raxITLabs/decision-models-as-guardrails), [Leaderboard](https://dm-as-guardrails.raxitlabs.com), [GitHub](https://github.com/raxITlabs/decision-models-as-guardrails) |
+| **AI Coding Agent Runtime Security Benchmark** | - | HOL 2026 | `[T]` | 面向 AI 编程 Agent 的运行时安全基准，覆盖 Codex CLI、Claude Code、Cursor、Gemini CLI 和 OpenCode 上的 11 类安全关键场景（220 条确定性样例、4 种对比模式） | [Benchmark](https://hol.org/guard/research/ai-coding-agent-runtime-security-benchmark) |
 | **CS-Guard** | [CS-Guard: Benchmarking LLM Guardrails for Code Generation Security](https://arxiv.org/abs/2609.09798) | arXiv 2026 | `[T]` | 面向代码生成安全的模块化三层分类体系与评测基准，覆盖恶意代码提示、越狱增强与虚构场景攻击 | - |
 | **Cautious Bench** | [The Guard That Cried Wolf: How Scary Names Make Agent Guardrails Refuse Legitimate Actions](https://arxiv.org/abs/2608.27009) | arXiv 2026 | `[T]` | 过度拒答基准，评测执行安全 Agent 护栏因敏感或吓人命名而误拒合法授权操作的现象（name-superstition） | - |
 | **NSFA_Benchmarks** | [SingGuard-NSFA: Extensible Guardrails for Agentic AI via Generative Reasoning and Real-Time Classification](https://arxiv.org/abs/2607.13081) | arXiv 2026 | `[T]` | 多语言 Agentic AI 安全数据集与基准（93K+ 样本），覆盖映射至 CIA 三元组与 OWASP 指南的 185 种运行风险变体 | [Dataset](https://huggingface.co/datasets/inclusionAI/NSFA_Benchmarks)  [Code](https://github.com/inclusionAI/SingGuard-NSFA) |
@@ -334,6 +335,7 @@ Awesome MLLM/LLM Guardrails 是一个面向大语言模型与多模态大模型�
 | **Giskard** | - | 面向 ML 模型的测试工具 |
 | **Helicone** | - | LLM 可观测性平台 |
 | **Guardrails Hub** | - | 预置护栏策略库 |
+| [**AgentLeak**](https://github.com/yagobski/agentleak) | - | 本地 Python SDK/CLI，用于 AI Agent 隐私泄露测试，支持工具调用、共享内存、Agent 间消息与日志的执行轨迹分析、确定性风险评分及 CI 门禁 |
 
 ---
 

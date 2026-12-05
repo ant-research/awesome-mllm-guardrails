@@ -41,6 +41,7 @@ Contributions are welcome. If you find missing papers, datasets, models, or tool
 | Benchmark | Paper | Venue & Year | Modality | Description / Highlights | Links |
 | :-------- | :--- | :----------- | :------- | :----------------------- | :---- |
 | **Decision Models as Guardrails** | - | raxIT Labs 2026 | `[T]` | Open benchmark of 19 guardrail systems (18 decision models such as Jev, Clef, the Perplexity and OpenAI Decisions APIs and the Strands Deciders, plus Amazon Bedrock Guardrails) on the same ~10K checks across 8 use cases, scored on accuracy and cost | [Dataset](https://huggingface.co/datasets/raxITLabs/decision-models-as-guardrails), [Leaderboard](https://dm-as-guardrails.raxitlabs.com), [GitHub](https://github.com/raxITlabs/decision-models-as-guardrails) |
+| **AI Coding Agent Runtime Security Benchmark** | - | HOL 2026 | `[T]` | Fixture-based runtime security benchmark covering 11 safety-critical coding-agent scenarios (220 deterministic rows, 4 comparator modes) across Codex CLI, Claude Code, Cursor, Gemini CLI, and OpenCode | [Benchmark](https://hol.org/guard/research/ai-coding-agent-runtime-security-benchmark) |
 | **CS-Guard** | [CS-Guard: Benchmarking LLM Guardrails for Code Generation Security](https://arxiv.org/abs/2609.09798) | arXiv 2026 | `[T]` | Modular three-layer taxonomy and benchmark evaluating LLM guardrails for code-generation security against malware prompts, jailbreaks, and fictional scenario attacks | - |
 | **Cautious Bench** | [The Guard That Cried Wolf: How Scary Names Make Agent Guardrails Refuse Legitimate Actions](https://arxiv.org/abs/2608.27009) | arXiv 2026 | `[T]` | Over-safety benchmark measuring name-superstition where execution-safety agent guardrails falsely refuse authorized actions containing alarming names | - |
 | **NSFA_Benchmarks** | [SingGuard-NSFA: Extensible Guardrails for Agentic AI via Generative Reasoning and Real-Time Classification](https://arxiv.org/abs/2607.13081) | arXiv 2026 | `[T]` | Multilingual agentic AI safety dataset and benchmark (93K+ samples) covering 185 operational risk variants mapped to CIA-triad and OWASP guidelines | [Dataset](https://huggingface.co/datasets/inclusionAI/NSFA_Benchmarks)  [Code](https://github.com/inclusionAI/SingGuard-NSFA) |
@@ -303,6 +304,7 @@ Contributions are welcome. If you find missing papers, datasets, models, or tool
 | **Giskard** | - | Testing for ML models |
 | **Helicone** | - | LLM observability |
 | **Guardrails Hub** | - | Pre-built guardrail policies |
+| [**AgentLeak**](https://github.com/yagobski/agentleak) | - | Local Python SDK/CLI for AI agent privacy-leakage testing with execution-trace analysis across tool calls, shared memory, inter-agent messages, and logs, deterministic risk scoring, and CI gates |
 
 ---
 
