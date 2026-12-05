@@ -39,28 +39,28 @@ Contributions are welcome. If you find missing papers, datasets, models, or tool
 
 ## 🔥 Hot Events
 
-> Last updated: 2026-12-05
+> Last updated: 2026-12-06
 
-<!-- Homepage limit: 20 events, including the two team highlights at the end. -->
+<!-- Homepage limit: 20 guardrail-focused events, including the two team highlights at the end. -->
 
-- 2026-12-02 · [EU AI Act marking and detection compliance deadline takes effect for existing generative AI systems](https://ai-act-service-desk.ec.europa.eu/en/faq)
-- 2026-12 · [OpenAI, Anthropic, Google, Meta, Microsoft, Apple, Amazon, Cloudflare, and Oracle issue joint statement urging accelerated migration to NIST post-quantum cryptography (PQC)](https://www.anthropic.com/)
 - 2026-12 · [NeurIPS 2026 hosts AIWILD (Agents in the Wild: Safety, Security, and Beyond), Multi-Agent Security Workshop, and "Challenge the Guardrails"](https://neurips.cc/)
+- 2026-11 · [Budgeted Safety Verification introduces hidden-state budgeted guardrails for real-time streaming video generation](https://arxiv.org/abs/2611.27268)
 - 2026-11 · [PGuard introduces native, streaming, plug-in guardrails embedded inside backbone MLLMs](https://arxiv.org/abs/2611.01102)
-- 2026-11-06 · [Singapore CSA, GovTech, and IMDA issue consumer safety advisory on using personal AI agents](https://www.csa.gov.sg/)
-- 2026-10-15 · [MIIT Cybersecurity Bureau & CAICT publish the AI Safety Evaluation Framework (2026 Edition) covering LLMs, agents, and embodied AI](https://www.miit.gov.cn/)
+- 2026-11 · [EVOLVE proposes cumulative, independently audited tool-level guardrail evolution for LLM agents](https://arxiv.org/abs/2611.02516)
+- 2026-10-15 · [MIIT Cybersecurity Bureau & CAICT publish the AI Safety Evaluation Framework (2026 Edition) covering LLM, agent, and embodied safety testing](https://www.miit.gov.cn/)
 - 2026-10 · [Omni-UBench releases 183K+ sample omni-modal guardrail benchmark across text, image, audio, and video](https://arxiv.org/abs/2610.31713)
-- 2026-09-15 · [Apple introduces Reference Image for verifiable photography provenance](https://security.apple.com/blog/apple-reference-image/)
-- 2026-09-07 · [Supreme People's Court of China issues judicial guidelines on AI-related disputes](https://www.court.gov.cn/zixun/xiangqing/511101.html)
-- 2026-09 · [TC260 (under CAC) publishes AI Safety Governance Framework 3.0 extending risk governance to autonomous AI agents](https://www.cac.gov.cn/)
-- 2026-08 · [Open Secure AI Alliance (Linux Foundation, NVIDIA, Cisco, CrowdStrike, Hugging Face) advances Shared AI Findings Exchange (SAFE) for agentic security](https://www.nvidia.com/)
-- 2026-08 · [DEF CON 2026 features AI Agent Security Masterclass alongside dedicated MCP & Agent CTF tracks at OWASP AppSec](https://defcon.org/)
-- 2026 · [OWASP publishes Top 10 for Agentic Applications (2026) (ASI01–ASI10) covering goal hijack, tool misuse, and memory poisoning](https://genai.owasp.org/)
-- 2026 · [Google open-sources Capsem, a hardware-isolated VM sandbox for AI coding agents and MCP tool routing](https://github.com/google/capsem)
+- 2026-10 · [BRANCH demonstrates tree-search adversarial bypasses against multi-scanner AI guardrail systems](https://arxiv.org/abs/2610.10742)
+- 2026-10 · [raxIT Labs launches Decision Models as Guardrails, benchmarking 19 guardrail systems on ~10K checks across accuracy and cost](https://github.com/raxITlabs/decision-models-as-guardrails)
+- 2026-09 · [TC260 (under CAC) publishes AI Safety Governance Framework 3.0 extending safety governance and runtime risk controls to AI agents](https://www.cac.gov.cn/)
+- 2026-09 · [InGuard (Alibaba-AAIG) proposes generalized inner-pipeline guardrails for safe text-to-image generation](https://arxiv.org/abs/2609.13988)
+- 2026-08 · [Open Secure AI Alliance (Linux Foundation, NVIDIA, Cisco, CrowdStrike, Hugging Face) advances Shared AI Findings Exchange (SAFE) for agentic guardrails](https://www.nvidia.com/)
+- 2026 · [OWASP publishes Top 10 for Agentic Applications (2026) (ASI01–ASI10) and Agent Control Standard (ACS) for runtime guardrail enforcement](https://genai.owasp.org/)
+- 2026 · [Google open-sources Capsem, a hardware-isolated VM sandbox and MCP guardrail for AI coding agents](https://github.com/google/capsem)
 - 2026 · [IBM releases Granite Guardian 4.1 (8B) with Bring Your Own Criteria (BYOC) and hybrid thinking mode](https://huggingface.co/ibm-granite/granite-guardian-4.1-8b)
-- 2026 · [ServiceNow AI open-sources AprielGuard (8B) unifying content safety and agentic security threat detection](https://huggingface.co/ServiceNow-AI/AprielGuard)
-- 2025-09-01 · [China's Measures for Labeling AI-Generated Synthetic Content take effect](https://www.cac.gov.cn/2025-03/14/c_1743654684782215.htm)
-- 2025 · [OpenAI open-sources gpt-oss-safeguard (20B/120B) policy-following safety reasoning models under Apache 2.0](https://huggingface.co/openai/gpt-oss-safeguard-20b)
+- 2026 · [ServiceNow AI open-sources AprielGuard (8B) unifying content safety and agentic security guardrail detection](https://huggingface.co/ServiceNow-AI/AprielGuard)
+- 2025 · [OpenAI open-sources gpt-oss-safeguard (20B/120B) policy-following safety reasoning guard models under Apache 2.0](https://huggingface.co/openai/gpt-oss-safeguard-20b)
+- 2025 · [Alibaba releases Qwen3Guard (Gen & Stream, 0.6B–8B) for 119-language and token-level streaming safety guardrails](https://github.com/QwenLM/Qwen3Guard)
+- 2025 · [Meta releases Llama Guard 4 (12B), Prompt Guard 2, and LlamaFirewall for multimodal and agentic guardrails](https://github.com/meta-llama/PurpleLlama/tree/main/LlamaFirewall)
 - [⭐️ inclusionAI open-sources SingProbe: intrinsic token-level LLM guardrail reusing frozen hidden states (<0.5% overhead, SGLang/vLLM)](https://github.com/inclusionAI/SingProbe)
 - [⭐️ inclusionAI open-sources SingGuard & SingGuard-NSFA: policy-adaptive multimodal and agentic AI guardrail families](https://github.com/inclusionAI/Sing-Guard)
 
