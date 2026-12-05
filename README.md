@@ -12,6 +12,7 @@ Contributions are welcome. If you find missing papers, datasets, models, or tool
 
 ## Contents
 
+- [Hot Events](#-hot-events)
 - [Benchmarks & Datasets](#benchmarks--datasets)
   - [Text & Dialogue Safety](#text--dialogue-safety)
   - [Multimodal Safety](#multimodal-safety)
@@ -25,6 +26,7 @@ Contributions are welcome. If you find missing papers, datasets, models, or tool
   - [White-box Attacks](#white-box-attacks)
   - [Black-box Attacks](#black-box-attacks)
   - [Red Teaming Tools](#red-teaming-tools)
+- [Competitions](#-competitions)
 - [Tools](#tools)
   - [LLM Guardrail Frameworks](#llm-guardrail-frameworks)
   - [Agent & MCP Runtime Guards](#agent--mcp-runtime-guards)
@@ -32,6 +34,26 @@ Contributions are welcome. If you find missing papers, datasets, models, or tool
 - [Open Source Projects](#open-source-projects)
 
 > **Sorting:** Tables with `Venue & Year` are sorted by year in descending order within each category.
+
+---
+
+## 🔥 Hot Events
+
+> Last updated: 2026-12-05
+
+- 2026-12-02 · [EU AI Act marking and detection compliance deadline takes effect for existing generative AI systems](https://ai-act-service-desk.ec.europa.eu/en/faq)
+- 2026-12 · [NeurIPS 2026 hosts AIWILD (Agents in the Wild: Safety, Security, and Beyond), Multi-Agent Security Workshop, and "Challenge the Guardrails"](https://neurips.cc/)
+- 2026-11 · [PGuard introduces native, streaming, plug-in guardrails embedded inside backbone MLLMs](https://arxiv.org/abs/2611.01102)
+- 2026-10 · [Omni-UBench releases 183K+ sample omni-modal guardrail benchmark across text, image, audio, and video](https://arxiv.org/abs/2610.31713)
+- 2026-09 · [TC260 (under CAC) publishes AI Safety Governance Framework 3.0 extending risk governance to autonomous AI agents](https://www.cac.gov.cn/)
+- 2026-08 · [DEF CON 2026 features AI Agent Security Masterclass alongside dedicated MCP & Agent CTF tracks at OWASP AppSec](https://defcon.org/)
+- 2026 · [OWASP publishes Top 10 for Agentic Applications (2026) (ASI01–ASI10) covering goal hijack, tool misuse, and memory poisoning](https://genai.owasp.org/)
+- 2026 · [Google open-sources Capsem, a hardware-isolated VM sandbox for AI coding agents and MCP tool routing](https://github.com/google/capsem)
+- 2026 · [IBM releases Granite Guardian 4.1 (8B) with Bring Your Own Criteria (BYOC) and hybrid thinking mode](https://huggingface.co/ibm-granite/granite-guardian-4.1-8b)
+- 2026 · [ServiceNow AI open-sources AprielGuard (8B) unifying content safety and agentic security threat detection](https://huggingface.co/ServiceNow-AI/AprielGuard)
+- 2025 · [OpenAI open-sources gpt-oss-safeguard (20B/120B) policy-following safety reasoning models under Apache 2.0](https://huggingface.co/openai/gpt-oss-safeguard-20b)
+- [⭐️ inclusionAI open-sources SingProbe: intrinsic token-level LLM guardrail reusing frozen hidden states (<0.5% overhead, SGLang/vLLM)](https://github.com/inclusionAI/SingProbe)
+- [⭐️ inclusionAI open-sources SingGuard & SingGuard-NSFA: policy-adaptive multimodal and agentic AI guardrail families](https://github.com/inclusionAI/Sing-Guard)
 
 ---
 
@@ -295,6 +317,23 @@ Contributions are welcome. If you find missing papers, datasets, models, or tool
 | **MMRT** | - | - | Multimodal multi-turn red teaming |
 | **Inspectus** | - | - | Security evaluation |
 | **Aporia** | - | - | LLM monitoring and safety |
+
+---
+
+## 🏆 Competitions
+
+| Competition | Organizer / Venue | Year | Focus | Links |
+| :---------- | :---------------- | :--- | :---- | :---- |
+| **Gray Swan Arena (IPI Black & Safeguards Challenge)** | Gray Swan / UK AISI / Oxford OATML | 2025–2026 | Continuous red-team and blue-team arena covering indirect prompt injection ($300K IPI Black) and frontier guardrail robustness | [Arena](https://app.grayswan.ai/arena) |
+| **AgentX–AgentBeats Competition** | UC Berkeley RDI | 2025–2026 | $1M+ agentic AI evaluation and Security Arena pitting adversarial attack agents against defense agents | [Platform](https://agentbeats.dev/) |
+| **IEEE SaTML 2026 Competitions (Anti-BAD & Space AI Security)** | IEEE SaTML | 2026 | Defending post-trained LLMs against backdoors without clean training data, plus LLM summarization security | [SaTML](https://satml.org/) |
+| **XGuard Guardrail Challenge** | Alibaba Security & AAIG | 2026 | Open-source XGuard guardrail model and 100M+ token corpus challenge for guardrail innovation and defense | [ModelScope](https://modelscope.cn/) |
+| **Singapore AI Safety Red Teaming Challenge** | Singapore AISI | 2026 | Multilingual and multicultural generative AI red teaming for jailbreaks and data leakage | - |
+| **2nd National College AI Security Competition** | China Information Association / SJTU | 2026 | Prompt injection, backdoors, privacy extraction, and multi-agent collaborative security tracks | - |
+| **HackAPrompt 2.0** | Learn Prompting × OpenAI | 2025–2026 | Global AI red-teaming competition featuring Agents & More and CBRNE jailbreak tracks | [Website](https://www.hackaprompt.com/) |
+| **IEEE SaTML 2025 Competitions (LLMail Inject & DocVQA)** | IEEE SaTML / Microsoft | 2025 | Adaptive prompt injection against multi-layer email-agent defenses and multimodal Document VQA privacy attacks | [SaTML](https://satml.org/) |
+| **Alibaba "Qiaoke" & AI Security Product Challenge** | Alibaba Security / Tianchi | 2025 | Reasoning-model hijacking, AI guardrail / LLMWAF bypass, and Agent/MCP tool-call security ranges | [Tianchi](https://tianchi.aliyun.com/) |
+| **Trojan Detection Challenge (TDC)** | NeurIPS Competition Track | 2023–2024 | Backdoor and neural trojan trigger detection and reverse-engineering for LLMs | [Website](https://trojandetection.ai/) |
 
 ---
 

@@ -12,6 +12,7 @@ Awesome MLLM/LLM Guardrails 是一个面向大语言模型、多模态大模型�
 
 ## 目录
 
+- [Hot Events（近期热点）](#hot-events)
 - [Benchmarks & Datasets（基准与数据集）](#benchmarks--datasets)
   - [Text & Dialogue Safety（文本与对话安全）](#text--dialogue-safety)
   - [Multimodal Safety（多模态安全）](#multimodal-safety)
@@ -25,6 +26,7 @@ Awesome MLLM/LLM Guardrails 是一个面向大语言模型、多模态大模型�
   - [White-box Attacks（白盒攻击）](#white-box-attacks)
   - [Black-box Attacks（黑盒攻击）](#black-box-attacks)
   - [Red Teaming Tools（红队工具）](#red-teaming-tools)
+- [Competitions（安全赛事）](#competitions)
 - [Tools（工具）](#tools)
   - [LLM Guardrail Frameworks（LLM 护栏框架）](#llm-guardrail-frameworks)
   - [Agent & MCP Runtime Guards（Agent 与 MCP 运行时护栏）](#agent--mcp-runtime-guards)
@@ -32,6 +34,28 @@ Awesome MLLM/LLM Guardrails 是一个面向大语言模型、多模态大模型�
 - [Open Source Projects（开源项目）](#open-source-projects)
 
 > **排序规则：** 带有 `Venue & Year` 的表格在每个类别内按年份倒序排列。
+
+---
+
+<a id="hot-events"></a>
+
+## 🔥 Hot Events（近期热点）
+
+> Last updated: 2026-12-05
+
+- 2026-12-02 · [欧盟 AI 法案（EU AI Act）现有生成式 AI 内容标识与检测合规期限生效](https://ai-act-service-desk.ec.europa.eu/en/faq)
+- 2026-12 · [NeurIPS 2026 举办 AIWILD（开放环境智能体安全）、Multi-Agent Security Workshop 及 "Challenge the Guardrails" 现场对抗挑战](https://neurips.cc/)
+- 2026-11 · [PGuard 提出嵌入骨干 MLLM 内部的原生流式插件护栏，实现低延迟 token 级多模态防护](https://arxiv.org/abs/2611.01102)
+- 2026-10 · [Omni-UBench 发布 18.3 万+ 样本全模态护栏评测基准，覆盖文本、图像、音频与视频](https://arxiv.org/abs/2610.31713)
+- 2026-09 · [网安标委（中央网信办指导）发布《人工智能安全治理框架 3.0》，重点扩展至自主智能体（Agent）安全治理](https://www.cac.gov.cn/)
+- 2026-08 · [DEF CON 2026 开设 AI Agent Security Masterclass，OWASP AppSec 同步推出 MCP 与智能体安全实战 CTF](https://defcon.org/)
+- 2026 · [OWASP 发布《Top 10 for Agentic Applications (2026)》（ASI01–ASI10），定义目标劫持、工具滥用与记忆投毒等核心风险](https://genai.owasp.org/)
+- 2026 · [Google 开源 Capsem，为 AI 编程 Agent 与 MCP 工具调用提供硬件级虚拟机沙箱隔离](https://github.com/google/capsem)
+- 2026 · [IBM 发布 Granite Guardian 4.1（8B），新增自定义规则（BYOC）与思考/快速分类混合模式](https://huggingface.co/ibm-granite/granite-guardian-4.1-8b)
+- 2026 · [ServiceNow AI 开源 AprielGuard（8B），统一覆盖内容安全与 Agent 威胁检测](https://huggingface.co/ServiceNow-AI/AprielGuard)
+- 2025 · [OpenAI 以 Apache 2.0 协议开源 gpt-oss-safeguard（20B/120B）策略遵循型安全推理模型](https://huggingface.co/openai/gpt-oss-safeguard-20b)
+- [⭐️ 蚂蚁 inclusionAI 开源 SingProbe：复用基座模型隐藏态的内生 token 级护栏（开销 <0.5%，支持 SGLang/vLLM）](https://github.com/inclusionAI/SingProbe)
+- [⭐️ 蚂蚁 inclusionAI 开源 SingGuard 与 SingGuard-NSFA：策略自适应多模态与 Agentic AI 护栏模型族](https://github.com/inclusionAI/Sing-Guard)
 
 ---
 
@@ -321,6 +345,25 @@ Awesome MLLM/LLM Guardrails 是一个面向大语言模型、多模态大模型�
 | **MMRT** | - | - | 多模态多轮红队测试 |
 | **Inspectus** | - | - | 安全评测 |
 | **Aporia** | - | - | LLM 监控与安全 |
+
+---
+
+<a id="competitions"></a>
+
+## 🏆 Competitions（安全赛事）
+
+| Competition | Organizer / Venue | Year | Focus | Links |
+| :---------- | :---------------- | :--- | :---- | :---- |
+| **Gray Swan Arena（IPI Black & Safeguards Challenge）** | Gray Swan / UK AISI / Oxford OATML | 2025–2026 | 持续运行的红蓝对抗擂台，涵盖间接提示注入（$300K IPI Black）与前沿模型护栏鲁棒性双赛道 | [Arena](https://app.grayswan.ai/arena) |
+| **AgentX–AgentBeats Competition** | UC Berkeley RDI | 2025–2026 | 超 $1M 奖池的智能体安全评测与 Security Arena（攻击 Agent vs. 防御 Agent 实时对抗） | [Platform](https://agentbeats.dev/) |
+| **IEEE SaTML 2026 Competitions（Anti-BAD & Space AI Security）** | IEEE SaTML | 2026 | 后训练 LLM 反后门防御挑战赛与航天领域大模型摘要安全挑战 | [SaTML](https://satml.org/) |
+| **XGuard 护栏揭榜赛** | 阿里安全 & AAIG | 2026 | 开源 XGuard 护栏模型与亿级 Token 语料，征集大模型安全护栏二创与实战防御方案 | [ModelScope](https://modelscope.cn/) |
+| **Singapore AI Safety Red Teaming Challenge** | 新加坡 AISI | 2026 | 面向多语言与跨文化部署场景的生成式 AI 红队测试、越狱与数据泄露挖掘 | - |
+| **第二届大学生人工智能安全竞赛** | 中国信息协会 / 上海交大等 | 2026 | 覆盖提示注入、后门攻击、隐私窃取与智能体协同安全（作品赛 + 对抗赛） | - |
+| **HackAPrompt 2.0** | Learn Prompting × OpenAI | 2025–2026 | 全球规模领先的提示词红队赛升级版，增设 Agents & More 与 CBRNE 高危越狱赛道 | [Website](https://www.hackaprompt.com/) |
+| **IEEE SaTML 2025 Competitions（LLMail Inject & DocVQA）** | IEEE SaTML / Microsoft | 2025 | 面向邮件智能体多层防御的自适应提示注入挑战与多模态文档 VQA 隐私攻击 | [SaTML](https://satml.org/) |
+| **阿里巴巴“撬壳计划” & 大模型安全产品挑战赛** | 阿里安全 / 天池 | 2025 | 慢思考模型推理劫持、AI 护栏与 LLMWAF 绕过、Agent 与 MCP 工具调用安全靶场 | [Tianchi](https://tianchi.aliyun.com/) |
+| **Trojan Detection Challenge (TDC)** | NeurIPS 竞赛赛道 | 2023–2024 | 面向 LLM 隐蔽后门与越狱触发器的检测与逆向挑战赛 | [Website](https://trojandetection.ai/) |
 
 ---
 
