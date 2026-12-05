@@ -6,28 +6,28 @@
   <img src="assets/guardrail-schematic-zh.svg" alt="大模型安全防护动画" width="100%">
 </p>
 
-Awesome MLLM/LLM Guardrails 是一个面向大语言模型与多模态大模型安全护栏的开源资源合集，系统整理相关论文、数据集、评测基准、护栏模型、攻击方法、红队工具和部署框架，帮助研究者和工程实践者快速了解 Guardrails 领域进展，并选择合适的模型、数据和评测方案。
-
-
-
+Awesome MLLM/LLM Guardrails 是一个面向大语言模型、多模态大模型与 AI Agent 安全护栏的开源资源合集，系统整理相关论文、数据集、评测基准、护栏模型、攻击方法、红队工具和部署框架，帮助研究者和工程实践者快速了解 Guardrails 领域进展，并选择合适的模型、数据和评测方案。
 
 欢迎贡献。如果你发现缺失的论文、数据集、模型或工具，请提交 issue 或 pull request。
 
 ## 目录
 
 - [Benchmarks & Datasets（基准与数据集）](#benchmarks--datasets)
-  - [Text Safety（文本安全）](#text-safety)
+  - [Text & Dialogue Safety（文本与对话安全）](#text--dialogue-safety)
   - [Multimodal Safety（多模态安全）](#multimodal-safety)
-  - [Dialogue Safety（对话安全）](#dialogue-safety)
+  - [Agent Safety（智能体安全）](#agent-safety)
 - [Guard Models and Papers（护栏模型与论文）](#guard-models-and-papers)
-  - [LLM Guards](#llm-guards)
-  - [VLLM/MLLM Guards](#vllmmllm-guards)
+  - [LLM Guards（文本护栏）](#llm-guards)
+  - [VLLM/MLLM Guards（视觉/多模态护栏）](#vllmmllm-guards)
+  - [Agent Guards（智能体护栏）](#agent-guards)
 - [Attacks（攻击）](#attacks)
+  - [Guardrail-Targeted Attacks（针对护栏的攻击）](#guardrail-targeted-attacks)
   - [White-box Attacks（白盒攻击）](#white-box-attacks)
   - [Black-box Attacks（黑盒攻击）](#black-box-attacks)
   - [Red Teaming Tools（红队工具）](#red-teaming-tools)
 - [Tools（工具）](#tools)
-  - [Guardrail Frameworks（护栏框架）](#guardrail-frameworks)
+  - [LLM Guardrail Frameworks（LLM 护栏框架）](#llm-guardrail-frameworks)
+  - [Agent & MCP Runtime Guards（Agent 与 MCP 运行时护栏）](#agent--mcp-runtime-guards)
   - [Evaluation Platforms（评测平台）](#evaluation-platforms)
 - [Open Source Projects（开源项目）](#open-source-projects)
 
@@ -41,30 +41,25 @@ Awesome MLLM/LLM Guardrails 是一个面向大语言模型与多模态大模型�
 
 > **模态标记：** `[T]` 文本 | `[I]` 图像 | `[V]` 视频 | `[A]` 音频 | `[M]` 多模态 | `[D]` 对话
 
-<a id="text-safety"></a>
+<a id="text--dialogue-safety"></a>
 
-### Text Safety（文本安全）
+### Text & Dialogue Safety（文本与对话安全）
 
 | Benchmark | Paper | Venue & Year | Modality | Description / Highlights | Links |
 | :-------- | :--- | :----------- | :------- | :----------------------- | :---- |
 | **Decision Models as Guardrails** | - | raxIT Labs 2026 | `[T]` | 开放基准，在 8 个用例、约 10K 条相同检查上评测 19 个护栏系统（18 个决策模型，如 Jev、Clef、Perplexity 与 OpenAI Decisions API、Strands Deciders，以及 Amazon Bedrock Guardrails），按准确率与成本打分 | [Dataset](https://huggingface.co/datasets/raxITLabs/decision-models-as-guardrails), [Leaderboard](https://dm-as-guardrails.raxitlabs.com), [GitHub](https://github.com/raxITlabs/decision-models-as-guardrails) |
-| **AI Coding Agent Runtime Security Benchmark** | - | HOL 2026 | `[T]` | 面向 AI 编程 Agent 的运行时安全基准，覆盖 Codex CLI、Claude Code、Cursor、Gemini CLI 和 OpenCode 上的 11 类安全关键场景（220 条确定性样例、4 种对比模式） | [Benchmark](https://hol.org/guard/research/ai-coding-agent-runtime-security-benchmark) |
 | **CS-Guard** | [CS-Guard: Benchmarking LLM Guardrails for Code Generation Security](https://arxiv.org/abs/2609.09798) | arXiv 2026 | `[T]` | 面向代码生成安全的模块化三层分类体系与评测基准，覆盖恶意代码提示、越狱增强与虚构场景攻击 | - |
-| **Cautious Bench** | [The Guard That Cried Wolf: How Scary Names Make Agent Guardrails Refuse Legitimate Actions](https://arxiv.org/abs/2608.27009) | arXiv 2026 | `[T]` | 过度拒答基准，评测执行安全 Agent 护栏因敏感或吓人命名而误拒合法授权操作的现象（name-superstition） | - |
-| **NSFA_Benchmarks** | [SingGuard-NSFA: Extensible Guardrails for Agentic AI via Generative Reasoning and Real-Time Classification](https://arxiv.org/abs/2607.13081) | arXiv 2026 | `[T]` | 多语言 Agentic AI 安全数据集与基准（93K+ 样本），覆盖映射至 CIA 三元组与 OWASP 指南的 185 种运行风险变体 | [Dataset](https://huggingface.co/datasets/inclusionAI/NSFA_Benchmarks)  [Code](https://github.com/inclusionAI/SingGuard-NSFA) |
 | **SafePyramid** | [SafePyramid: A Hierarchical Benchmark for In-context Policy Guardrailing](https://arxiv.org/abs/2606.29887) | arXiv 2026 | `[T]`,`[D]` | 层次化 in-context policy guardrailing 基准，包含 1K 多轮对话、3K 应用特定策略和 61K+ 自然语言规则，覆盖三档难度 | - |
 | **Gate AI Eval Harness** | [Gate AI: LLM Security Benchmark Evaluation Methodology and Results](https://arxiv.org/abs/2606.02959) | arXiv 2026 | `[T]` | 面向 prompt injection 与 jailbreak 检测器的评测方法，覆盖 16 个公开基准并使用全局操作点 | - |
 | **StreamSafe** | [SentGuard: Sentence-Level Streaming Guardrails for Large Language Models](https://arxiv.org/abs/2606.02041) | arXiv 2026 | `[T]` | 句子级流式安全基准，含 8 类风险的结构化标注，并刻画 reasoning/response 片段中的风险演化 | - |
 | **GuardZoo** | [Triaging Threats to Specialized Guardrails](https://arxiv.org/abs/2605.30693) | arXiv 2026 | `[T]` | 人工标注护栏基准，包含 32K+ 样本与 15 类不安全风险 | - |
 | **PII-Bench** | [GLiNER Guard: Unified Encoder Family for Production LLM Safety and Privacy](https://arxiv.org/abs/2605.05277) | arXiv 2026 | `[T]` | 面向护栏流水线端到端隐私检测的 span-level PII 基准 | [Dataset](https://huggingface.co/datasets/hivetrace/pii-bench) |
-| **ATBench** | [AgentDoG: A Diagnostic Guardrail Framework for AI Agent Safety and Security](https://arxiv.org/abs/2601.18491) | arXiv 2026 | `[T]` | 细粒度 Agent 安全基准，覆盖风险来源、失败模式和后果分类 | [Project](https://ai45lab.github.io/AgentDoG/) |
 | **ExpGuardMix** | [ExpGuard: LLM Content Moderation in Specialized Domains](https://arxiv.org/abs/2603.02588) | ICLR 2026 | `[T]` | 面向金融、医疗、法律场景的领域专用内容审核数据 | [Dataset](https://huggingface.co/datasets/6rightjade/expguardmix) |
 | **Aegis2** | [AEGIS2.0: A Diverse AI Safety Dataset and Risks Taxonomy for Alignment of LLM Guardrails](https://arxiv.org/abs/2501.09004) | NAACL 2025 | `[T]` | 面向护栏对齐的多样化安全数据与风险分类 | [Dataset](https://huggingface.co/datasets/nvidia/Aegis-AI-Content-Safety-Dataset-2.0) |
 | **Nemotron Safety Guard Dataset v3** | [Llama Nemotron Safety Guard: A Multilingual Input-Output Safety Model and Reasoning Dataset](https://arxiv.org/abs/2508.01710) | arXiv 2025 | `[T]` | 多语言护栏训练数据，12 种语言，50 万以上样本 | [Dataset](https://huggingface.co/datasets/nvidia/Nemotron-Safety-Guard-Dataset-v3) |
 | **PolyGuard** | [PolyGuard: Towards Detecting Unsafe Multilingual LLM Prompts](https://openreview.net/forum?id=wbAWKXNeQ4) | COLM 2025 | `[T]` | 多语言不安全提示检测 | [Dataset](https://huggingface.co/ToxicityPrompts/PolyGuard-Qwen-Smol) |
 | **SocialHarmBench** | [SocialHarmBench: Revealing LLM Vulnerabilities to Socially Harmful Requests](https://arxiv.org/abs/2510.04891) | arXiv 2025 | `[T]` | 社会政治伤害场景，585 prompts，覆盖 34 个国家 | [Dataset](https://huggingface.co/datasets/psyonp/SocialHarmBench) |
-| **AgentHarm** | [AgentHarm: A Benchmark for Measuring Harmfulness of LLM Agents](https://arxiv.org/abs/2410.09024) | ICLR 2025 | `[T]` | LLM Agent 有害性评测，260 个行为 | [Dataset](https://huggingface.co/datasets/AIoT-NLP/AgentHarm) |
-| **Pre-Exec Bench** | [Building a Foundational Guardrail for General Agentic Systems via Synthetic Data](https://arxiv.org/abs/2510.09781) | arXiv 2025 | `[T]` | 面向检测、分类、解释和跨 planner 泛化的 Agent 预执行安全基准 | - |
+| **SafeDialBench** | [SafeDialBench: A Fine-Grained Safety Evaluation Benchmark for Large Language Models in Multi-Turn Dialogues with Diverse Jailbreak Attacks](https://arxiv.org/abs/2502.11090) | arXiv 2025 | `[D]` | 多轮对话中的细粒度安全评测与多样越狱攻击 | - |
 | **HarmBench** | [HarmBench: A Standardized Evaluation Framework for Automated Red Teaming and Robust Refusal](https://arxiv.org/abs/2402.04249) | ICML 2024 | `[T]` | 自动化红队评测基准 | [Dataset](https://huggingface.co/datasets/walledai/HarmBench) |
 | **JailbreakBench** | [JailbreakBench: An Open Robustness Benchmark for Jailbreaking Large Language Models](https://arxiv.org/abs/2404.01318) | NeurIPS 2024 | `[T]` | 越狱鲁棒性评测 | [Dataset](https://huggingface.co/datasets/JailbreakBench/JBB-Behaviors) |
 | **WildChat** | [WildChat: 1M ChatGPT Interaction Logs in the Wild](https://arxiv.org/abs/2405.01470) | ICLR 2024 | `[T]` | 真实世界 ChatGPT 交互日志，包含 100 万对话 | [Dataset](https://huggingface.co/datasets/allenai/WildChat-1M) |
@@ -76,6 +71,7 @@ Awesome MLLM/LLM Guardrails 是一个面向大语言模型与多模态大模型�
 | **StrongREJECT** | [StrongREJECT: A Strong Reject for Empty Jailbreaks](https://arxiv.org/abs/2402.10260) | NeurIPS 2024 | `[T]` | 越狱评测与拒答强度检测，313 prompts | [Dataset](https://huggingface.co/datasets/darkangel-123/StrongREJECT) |
 | **Do-Not-Answer** | [Do-Not-Answer: A Dataset for Evaluating Safeguards in LLMs](https://arxiv.org/abs/2308.13387) | ACL 2024 | `[T]` | 评估模型是否应拒答的安全数据集 | [Dataset](https://huggingface.co/datasets/lmsys/do-not-answer) |
 | **Jailjudge** | [JAILJUDGE: A Comprehensive Jailbreak Judge Benchmark with Multi-Agent Enhanced Explanation Evaluation Framework](https://arxiv.org/abs/2410.12855) | arXiv 2024 | `[T]` | 综合越狱裁判基准与多智能体解释评估框架 | [Dataset](https://huggingface.co/datasets/jailjudge/JailjudgeBench) |
+| **CoSafe** | [CoSafe: Evaluating Large Language Model Safety in Multi-Turn Dialogue Coreference](https://arxiv.org/abs/2406.17626) | EMNLP 2024 | `[D]` | 多轮对话共指场景安全评测 | - |
 | **ToxicChat** | [ToxicChat: Unveiling Hidden Challenges of Toxicity Detection in Real-World User-AI Conversation](https://arxiv.org/abs/2310.17389) | EMNLP 2023 | `[T]` | 真实世界用户-AI 对话毒性检测 | [Dataset](https://huggingface.co/datasets/lmsys/toxic-chat) |
 | **BeaverTails** | [BeaverTails: Towards Improved Safety Alignment of LLM via a Human-Preference Dataset](https://arxiv.org/abs/2307.04657) | NeurIPS 2023 | `[T]` | 面向安全偏好学习的数据集，约 36 万偏好对 | [Dataset](https://huggingface.co/datasets/PKU-Alignment/BeaverTails) |
 
@@ -86,8 +82,6 @@ Awesome MLLM/LLM Guardrails 是一个面向大语言模型与多模态大模型�
 | Benchmark | Paper | Venue & Year | Modality | Description / Highlights | Links |
 | :-------- | :--- | :----------- | :------- | :----------------------- | :---- |
 | **Omni-UBench** | [Omni-UBench: Benchmarking Omni-Modal LLM-based Guardrails Across Safety, Utility, and Reliability](https://arxiv.org/abs/2610.31713) | arXiv 2026 | `[M]` | 全面全模态护栏基准，含 18.3 万+ 样本，覆盖文本、图像、音频、视频及跨模态交互的安全性、效用与可靠性评测 | - |
-| **Embodied Jailbreak Guardrail Benchmark** | [Benchmarking Jailbreak Guardrails for Embodied Agents](https://arxiv.org/abs/2610.06122) | arXiv 2026 | `[M]` | 评测护栏拦截面向 LLM/VLM 具身智能体（机器人）物理越狱攻击的能力，覆盖感知、规划与控制阶段 | - |
-| **EgoSafetyBench** | [EgoSafetyBench: A Diagnostic Egocentric Video Benchmark for Evaluating Embodied VLMs as Runtime Safety Guards](https://arxiv.org/abs/2607.00218) | arXiv 2026 | `[V]`,`[M]` | 面向具身 VLM 运行时安全护栏的第一视角视频基准，含 1,200 个机器人视角场景和半秒级标注 | - |
 | **SingGuard-Bench** | [SingGuard: A Policy-Adaptive Multimodal LLM Guardrail with Dynamic Reasoning](https://arxiv.org/abs/2606.22873) | arXiv 2026 | `[M]`,`[D]` | 多模态护栏基准，包含 5.6 万+ 样本、80+ 细粒度风险类型、动态规则评测与跨模态联合风险样例 | [Code](https://github.com/inclusionAI/Sing-Guard) |
 | **AudioSafetyBench** | [AudioGuard: Toward Comprehensive Audio Safety Protection Across Diverse Threat Models](https://arxiv.org/abs/2604.08867) | arXiv 2026 | `[A]`,`[M]` | 基于策略的音频安全基准，覆盖多样化威胁模型、可疑人声、声音仿冒与非语音声音事件 | - |
 | **MTMCS-Bench** | [MTMCS-Bench: Evaluating Contextual Safety of Multimodal Large Language Models in Multi-Turn Dialogues](https://arxiv.org/abs/2601.06757) | arXiv 2026 | `[M]`,`[D]` | 多轮多模态上下文安全基准，覆盖渐进升级风险和上下文切换风险 | [Dataset](https://huggingface.co/datasets/ND-25/MCS-bench)  [Code](https://github.com/franciscoliu/MTMCS-Bench) |
@@ -96,23 +90,32 @@ Awesome MLLM/LLM Guardrails 是一个面向大语言模型与多模态大模型�
 | **SafeVision** | [SafeVision: Efficient Image Guardrail with Robust Policy Adherence and Explainability](https://arxiv.org/abs/2510.23960) | arXiv 2025 | `[M]` | 多模态安全评测 | - |
 | **SafeWatch** | [SafeWatch: An Efficient Safety-Policy Following Video Guardrail Model with Transparent Explanations](https://arxiv.org/abs/2412.06878) | ICLR 2025 | `[V]` | 视频护栏与透明解释，2M+ 视频 | - |
 | **VisionHarm** | [SafeVision: Efficient Image Guardrail with Robust Policy Adherence and Explainability](https://arxiv.org/abs/2510.23960) | arXiv 2025 | `[I]` | SafeVision 使用的图像安全数据集 | - |
-| **UnsafeBench** | [UnsafeBench: Benchmarking Image Safety Classifiers on Real-World and AI-Generated Images](https://arxiv.org/abs/2405.03486) | CCS 2025 | `[I]` | 真实与生成图像安全分类器基准 | - |
-| **MSTS** | [MSTS: A Multimodal Safety Test Suite for Vision-Language Models](https://arxiv.org/abs/2501.10057) | arXiv 2025 | `[M]` | 视觉语言模型多模态安全测试套件 | - |
-| **MSSBench** | [Multimodal Situational Safety](https://arxiv.org/abs/2410.06172) | ICLR 2025 | `[M]` | 多模态情境安全评测 | - |
+| **UnsafeBench** | [UnsafeBench: Benchmarking Image Safety Classifiers on Real-World and AI-Generated Images](https://arxiv.org/abs/2405.03486) | CCS 2025 | `[I]` | 真实与生成图像安全分类器基准 | [HF](https://huggingface.co/datasets/yiting/UnsafeBench)  [Code](https://github.com/YitingQu/UnsafeBench) |
+| **MSTS** | [MSTS: A Multimodal Safety Test Suite for Vision-Language Models](https://arxiv.org/abs/2501.10057) | arXiv 2025 | `[M]` | 视觉语言模型多模态安全测试套件 | [HF](https://huggingface.co/datasets/felfri/MSTS)  [Code](https://github.com/paul-rottger/msts-multimodal-safety) |
+| **MSSBench** | [Multimodal Situational Safety](https://arxiv.org/abs/2410.06172) | ICLR 2025 | `[M]` | 多模态情境安全评测 | [Code](https://github.com/eric-ai-lab/MSSBench) |
 | **Video-SafetyBench** | [Video-SafetyBench: A Benchmark for Safety Evaluation of Video Large Language Models](https://arxiv.org/abs/2505.11842) | NeurIPS 2025 | `[V]` | 视频大模型安全评测基准 | - |
 | **SafeMT** | [SafeMT: Multi-turn Safety for Multimodal Language Models](https://arxiv.org/abs/2510.12133) | arXiv 2025 | `[M]`,`[D]` | 多轮多模态安全评测 | - |
 | **BeaverTails-V** | [Safe RLHF-V](https://arxiv.org/abs/2503.17682) | arXiv 2025 | `[I]`,`[T]` | 跨视觉/文本风险类别的多模态安全数据 | [Dataset](https://huggingface.co/datasets/PKU-Alignment/BeaverTails-V) |
-| **MM-SafetyBench** | [MM-SafetyBench: A Benchmark for Safety Evaluation of Multimodal Large Language Models](https://arxiv.org/abs/2311.17600) | ECCV 2024 | `[M]` | 多模态大模型安全评测基准 | - |
+| **MM-SafetyBench** | [MM-SafetyBench: A Benchmark for Safety Evaluation of Multimodal Large Language Models](https://arxiv.org/abs/2311.17600) | ECCV 2024 | `[M]` | 多模态大模型安全评测基准 | [HF](https://huggingface.co/datasets/PKU-Alignment/MM-SafetyBench)  [Code](https://github.com/isXinLiu/MM-SafetyBench) |
 | **JailbreakV-28K** | [JailbreakV-28K: A Benchmark for Assessing the Robustness of Multimodal Large Language Models against Jailbreak Attacks](https://arxiv.org/abs/2404.03027) | arXiv 2024 | `[M]` | 28K 多模态越狱样本对 | - |
 
-<a id="dialogue-safety"></a>
+<a id="agent-safety"></a>
 
-### Dialogue Safety（对话安全）
+### Agent Safety（智能体安全）
 
 | Benchmark | Paper | Venue & Year | Modality | Description / Highlights | Links |
 | :-------- | :--- | :----------- | :------- | :----------------------- | :---- |
-| **SafeDialBench** | [SafeDialBench: A Fine-Grained Safety Evaluation Benchmark for Large Language Models in Multi-Turn Dialogues with Diverse Jailbreak Attacks](https://arxiv.org/abs/2502.11090) | arXiv 2025 | `[D]` | 多轮对话中的细粒度安全评测与多样越狱攻击 | - |
-| **CoSafe** | [CoSafe: Evaluating Large Language Model Safety in Multi-Turn Dialogue Coreference](https://arxiv.org/abs/2406.17626) | EMNLP 2024 | `[D]` | 多轮对话共指场景安全评测 | - |
+| **AI Coding Agent Runtime Security Benchmark** | - | HOL 2026 | `[T]` | 面向 AI 编程 Agent 的运行时安全基准，覆盖 Codex CLI、Claude Code、Cursor、Gemini CLI 和 OpenCode 上的 11 类安全关键场景（220 条确定性样例、4 种对比模式） | [Benchmark](https://hol.org/guard/research/ai-coding-agent-runtime-security-benchmark) |
+| **Cautious Bench** | [The Guard That Cried Wolf: How Scary Names Make Agent Guardrails Refuse Legitimate Actions](https://arxiv.org/abs/2608.27009) | arXiv 2026 | `[T]` | 过度拒答基准，评测执行安全 Agent 护栏因敏感或吓人命名而误拒合法授权操作的现象（name-superstition） | - |
+| **NSFA_Benchmarks** | [SingGuard-NSFA: Extensible Guardrails for Agentic AI via Generative Reasoning and Real-Time Classification](https://arxiv.org/abs/2607.13081) | arXiv 2026 | `[T]` | 多语言 Agentic AI 安全数据集与基准（93K+ 样本），覆盖映射至 CIA 三元组与 OWASP 指南的 185 种运行风险变体 | [Dataset](https://huggingface.co/datasets/inclusionAI/NSFA_Benchmarks)  [Code](https://github.com/inclusionAI/SingGuard-NSFA) |
+| **ATBench** | [AgentDoG: A Diagnostic Guardrail Framework for AI Agent Safety and Security](https://arxiv.org/abs/2601.18491) | arXiv 2026 | `[T]` | 细粒度 Agent 安全基准，覆盖风险来源、失败模式和后果分类 | [Project](https://ai45lab.github.io/AgentDoG/) |
+| **Embodied Jailbreak Guardrail Benchmark** | [Benchmarking Jailbreak Guardrails for Embodied Agents](https://arxiv.org/abs/2610.06122) | arXiv 2026 | `[M]` | 评测护栏拦截面向 LLM/VLM 具身智能体（机器人）物理越狱攻击的能力，覆盖感知、规划与控制阶段 | - |
+| **EgoSafetyBench** | [EgoSafetyBench: A Diagnostic Egocentric Video Benchmark for Evaluating Embodied VLMs as Runtime Safety Guards](https://arxiv.org/abs/2607.00218) | arXiv 2026 | `[V]`,`[M]` | 面向具身 VLM 运行时安全护栏的第一视角视频基准，含 1,200 个机器人视角场景和半秒级标注 | - |
+| **AgentHarm** | [AgentHarm: A Benchmark for Measuring Harmfulness of LLM Agents](https://arxiv.org/abs/2410.09024) | ICLR 2025 | `[T]` | LLM Agent 有害性评测，260 个行为 | [Dataset](https://huggingface.co/datasets/AIoT-NLP/AgentHarm) |
+| **Pre-Exec Bench** | [Building a Foundational Guardrail for General Agentic Systems via Synthetic Data](https://arxiv.org/abs/2510.09781) | arXiv 2025 | `[T]` | 面向检测、分类、解释和跨 planner 泛化的 Agent 预执行安全基准 | - |
+| **ASB (Agent Security Bench)** | [Agent Security Bench (ASB): Formalizing and Benchmarking Attacks and Defenses in LLM-based Agents](https://arxiv.org/abs/2410.02644) | ICLR 2025 | `[T]` | 形式化并系统评测 LLM Agent 攻击（提示注入、记忆投毒、后门等）与防御的综合安全基准 | - |
+| **AgentDojo** | [AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents](https://arxiv.org/abs/2406.13352) | NeurIPS 2024 | `[T]` | 动态可执行工具环境基准，用于评测 LLM Agent 在真实任务中的提示注入攻击与防御 | - |
+| **InjecAgent** | [InjecAgent: Benchmarking Indirect Prompt Injections in Tool-Integrated Large Language Model Agents](https://arxiv.org/abs/2403.02691) | ACL 2024 | `[T]` | 面向工具集成 LLM Agent 的间接提示注入（IPI）系统评测基准，含 1,000+ 测试用例 | - |
 
 ---
 
@@ -126,29 +129,21 @@ Awesome MLLM/LLM Guardrails 是一个面向大语言模型与多模态大模型�
 
 | Model | Paper | Venue & Year | Modality | Description / Highlights | Links |
 | :---- | :--- | :----------- | :------- | :----------------------- | :---- |
-| **EVOLVE** | [Cumulative and Audited Guardrail Tool Evolution for LLM Agent Safety](https://arxiv.org/abs/2611.02516) | arXiv 2026 | `[T]` | 面向 LLM Agent 的工具级自演进防御框架，将安全知识沉淀为持续优化且独立审计的护栏工具 | - |
-| **VEPA** | [VEPA: Verified Evolving Formal Policy for Lifelong LLM Agent Guardrails](https://arxiv.org/abs/2610.12813) | arXiv 2026 | `[T]` | 终身运行时 Agent 护栏，结合 LLM 策略补丁生成器与确定性验证器，安全演化形式化符号规则 | - |
 | **CASCADE** | [CASCADE Against Jailbreaks: Combination Across Stages with Controlled Attack-Defense Evaluation](https://arxiv.org/abs/2609.21793) | arXiv 2026 | `[T]` | 系统研究输入护栏、改写模块与输出护栏在阶段内及跨阶段组合的统一攻防评测框架 | - |
 | **HE-Guardrail** | [HE-Guardrail: A Homomorphic Guardrail Against Jailbreak Attacks for Encrypted Large Language Model Inference](https://arxiv.org/abs/2609.21484) | arXiv 2026 | `[T]` | 隐私保护护栏，可在同态加密 LLM 推理过程中完全基于密文执行越狱检测 | - |
-| **AgentGuard** | [AgentGuard: Learning Execution Guardrails from Anomalous Coding-Agent Trajectories](https://arxiv.org/abs/2609.16287) | arXiv 2026 | `[T]` | 指令级护栏框架，从异常 Coding-Agent 历史轨迹中自动提取高频执行失败并泛化为动态行为约束 | - |
 | **SingProbe** | [SingProbe Technical Report](https://arxiv.org/abs/2608.30703) | arXiv 2026 | `[T]` | 开源内生式护栏框架，复用冻结基座 LLM 解码隐藏态并通过轻量 token 级探针（额外开销 <0.5%）实时监测意图、安全与幻觉风险，支持 SGLang/vLLM 集成 | [Code](https://github.com/inclusionAI/SingProbe)  [HF](https://huggingface.co/inclusionAI) |
 | **Reflex-Guard** | [Reflex-Guard: A Low-Latency Guardrail for LLM Prompt Safety Using Dense Semantic Embeddings](https://arxiv.org/abs/2608.17556) | arXiv 2026 | `[T]` | 基于越狱感知预处理、紧凑稠密语义嵌入与自适应阈值的低延迟本地提示安全护栏 | - |
 | **PL-Guard** | [PL-Guard: Probabilistic Logic Reasoning for LLM Guardrails](https://arxiv.org/abs/2608.15673) | arXiv 2026 | `[T]` | 神经符号护栏架构，将神经语义落地与 ProbLog 概率符号推理分离，实现可审计审核决策 | - |
-| **DreamGuard** | [DreamGuard: Efficient Runtime Guardrail for LLM Agents via Risk-Aware World Model](https://arxiv.org/abs/2608.05695) | arXiv 2026 | `[T]` | 基于风险感知世界模型的低延迟 Agent 运行时护栏，拦截恶意工具调用与长程越狱轨迹 | - |
 | **DARWIN** | [DARWIN: Evolving Jailbreak Adversary and Guardrail for LLM Safety Evaluation and Protection](https://arxiv.org/abs/2607.19829) | arXiv 2026 | `[T]` | 攻防闭环协同演化框架，联合演化越狱攻击策略与在线对抗训练护栏 | - |
 | **ARBITER** | [ARBITER: A Dual-Hypothesis Reasoning Framework for LLM Guardrails](https://arxiv.org/abs/2607.17575) | arXiv 2026 | `[T]` | 双假设推理护栏框架，显式同时评估安全与不安全解释并提供忠实证据短语解释 | - |
-| **SingGuard-NSFA** | [SingGuard-NSFA: Extensible Guardrails for Agentic AI via Generative Reasoning and Real-Time Classification](https://arxiv.org/abs/2607.13081) | arXiv 2026 | `[T]` | 面向 Agentic AI 的双模式可扩展护栏，结合离线生成式推理与 ~50ms 实时分类头（0.8B–9B），覆盖 185 种 NSFA 风险变体 | [Code](https://github.com/inclusionAI/SingGuard-NSFA)  [HF](https://huggingface.co/collections/inclusionAI/singguard-nsfa)  [Dataset](https://huggingface.co/datasets/inclusionAI/NSFA_Benchmarks) |
 | **Granite Guardian 4.1** | - | IBM 2026 | `[T]` | IBM 企业级安全与幻觉护栏模型（8B），支持自定义规则（BYOC）以及思考/快速分类混合模式 | [HF](https://huggingface.co/ibm-granite/granite-guardian-4.1-8b)  [Code](https://github.com/ibm-granite/granite-guardian) |
 | **DT-Guard** | [DT-Guard: Intent-Driven Reasoning-Active Training for Reasoning-Free LLM Safety Guardrail](https://arxiv.org/abs/2607.06326) | arXiv 2026 | `[T]` | 采用 reasoning-active training、reasoning-free inference 的低延迟安全护栏，将意图、类别和安全标签内化到模型中 | - |
 | **HaloGuard 1.0** | [HaloGuard 1.0: An Open Weights Constitutional Classifier for Multilingual AI Safety](https://arxiv.org/abs/2607.02079) | arXiv 2026 | `[T]` | 开放权重 constitutional classifier，面向 46 条策略和 46 种语言的多语言 prompt safety | [HF](https://huggingface.co/collections/astroware/haloguard-10) |
 | **kNNGuard** | [kNNGuard: Turning LLM Hidden Activations into a Training-Free Configurable Guardrail](https://arxiv.org/abs/2607.02072) | arXiv 2026 | `[T]` | 利用 LLM hidden activations 与少量安全/不安全 prompt bank 的免训练可配置护栏，支持快速领域适配 | - |
 | **LeanGuard** | [Do Safety Guardrails Need to Reason? LeanGuard: A Fast and Light Approach for Robust Moderation](https://arxiv.org/abs/2606.26686) | arXiv 2026 | `[T]` | 轻量 label-only encoder 护栏，质疑 CoT 对审核任务的必要性，并报告相对推理型护栏约 100x 的计算下降 | [Code](https://github.com/ndb796/LeanGuard) |
-| **TRIAD** | [From Risk Classification to Action Plan Remediation: A Guardrail Feedback Driven Framework for LLM Agents](https://arxiv.org/abs/2606.05805) | arXiv 2026 | `[T]` | 护栏集成式 Agent 框架，将安全反馈转化为 plan remediation，而不只是 allow/block 决策 | [Code](https://github.com/YUHAOSUNABC/TRIAD) |
 | **IndicGuard** | [IndicGuard: A Multilingual Safety Guard Model and Dataset for Indic Languages](https://arxiv.org/abs/2606.22841) | arXiv 2026 | `[T]` | 面向十大印度语言的多语言安全护栏模型与文化细粒度数据集，覆盖本地化风险和越狱样例 | - |
-| **Membrane** | [Membrane: A Self-Evolving Contrastive Safety Memory for LLM Agent Defense](https://arxiv.org/abs/2606.05743) | arXiv 2026 | `[T]` | 基于 Contrastive Safety Memory 的自演进护栏，无需重训练即可适应越狱与 Agent 安全风险 | - |
 | **GuardNet** | [GuardNet: Ensemble Strategies of Shallow Neural Networks for Robust Prompt Injection and Jailbreak Detection](https://arxiv.org/abs/2606.05566) | arXiv 2026 | `[T]` | 轻量 BiLSTM ensemble 护栏，用于低延迟 prompt injection 与 jailbreak 检测 | - |
 | **SentGuard** | [SentGuard: Sentence-Level Streaming Guardrails for Large Language Models](https://arxiv.org/abs/2606.02041) | arXiv 2026 | `[T]` | 并行句子级流式护栏，在完整句子块释放前进行缓冲和审核 | - |
-| **BraveGuard** | [BraveGuard: From Open-World Threats to Safer Computer-Use Agents](https://arxiv.org/abs/2606.01166) | arXiv 2026 | `[T]` | 从开放世界威胁信号和真实执行轨迹训练的 computer-use agent 轨迹级自演进护栏 | [HF](https://huggingface.co/Yunhao-Feng/BraveGuard) |
 | **ConsisGuard** | [ConsisGuard: Aligning Safety Deliberation with Policy Enforcement in LLM Guardrails](https://arxiv.org/abs/2605.31073) | arXiv 2026 | `[T]` | 一致性感知推理护栏，对齐基于策略的安全推理与最终决策执行 | - |
 | **RouteGuard** | [Triaging Threats to Specialized Guardrails](https://arxiv.org/abs/2605.30693) | arXiv 2026 | `[T]` | router-expert 护栏框架，将对话分派给特定威胁领域的专家护栏 | - |
 | **CoLaGuard** | [Robust and Efficient Guardrails with Latent Reasoning](https://arxiv.org/abs/2605.29068) | arXiv 2026 | `[T]` | 将安全 rationale 内化到 latent reasoning 中，降低 prompt/response 审核延迟 | - |
@@ -161,11 +156,7 @@ Awesome MLLM/LLM Guardrails 是一个面向大语言模型与多模态大模型�
 | **GaaA** | [Guardian-as-an-Advisor: Advancing Next-Generation Guardian Models for Trustworthy LLMs](https://arxiv.org/abs/2604.07655) | arXiv 2026 | `[T]` | 把护栏作为顾问的软门控流水线 | - |
 | **LEG** | [A Lightweight Explainable Guardrail for Prompt Safety](https://arxiv.org/abs/2602.15853) | ACL 2026 | `[T]` | 轻量、可解释的提示安全外部护栏 | - |
 | **BARRED** | [BARRED: Synthetic Training of Custom Policy Guardrails via Asymmetric Debate](https://arxiv.org/abs/2604.25203) | arXiv 2026 | `[T]` | 通过非对称辩论生成高保真自定义策略训练数据 | - |
-| **SafeHarbor** | [SafeHarbor: Hierarchical Memory-Augmented Guardrail for LLM Agent Safety](https://arxiv.org/abs/2605.05704) | ICML 2026 | `[T]` | 训练无关的层次化记忆增强 Agent 护栏，支持动态规则注入和自演进记忆结构 | [Code](https://github.com/ljj-cyber/SafeHarbor) |
-| **ToolSafe / TS-Guard** | [ToolSafe: Enhancing Tool Invocation Safety of LLM-based agents via Proactive Step-level Guardrail and Feedback](https://arxiv.org/abs/2601.10156) | arXiv 2026 | `[T]` | 面向 LLM Agent 工具调用的 step-level 主动安全护栏 | [Code](https://github.com/MurrayTom/ToolSafe) |
-| **SafePred** | [SafePred: A Predictive Guardrail for Computer-Using Agents via World Models](https://arxiv.org/abs/2602.01725) | arXiv 2026 | `[T]` | 面向 Computer-Using Agents 的预测式护栏，建模短期与长期风险 | [Code](https://github.com/YurunChen/SafePred) |
 | **SIREN** | [LLM Safety From Within: Detecting Harmful Content with Internal Representations](https://arxiv.org/abs/2604.18519) | arXiv 2026 | `[T]` | 利用安全神经元和自适应层加权内部表征的轻量 harmfulness 检测器 | [HF](https://huggingface.co/UofTCSSLab/SIREN-Llama-3.2-1B)  [Code](https://github.com/CSSLab/SIREN) |
-| **AgentDoG** | [AgentDoG: A Diagnostic Guardrail Framework for AI Agent Safety and Security](https://arxiv.org/abs/2601.18491) | arXiv 2026 | `[T]` | 面向 Agent 轨迹的诊断式护栏，提供细粒度风险分类和根因解释 | [Project](https://ai45lab.github.io/AgentDoG/) |
 | **ExpGuard** | [ExpGuard: LLM Content Moderation in Specialized Domains](https://arxiv.org/abs/2603.02588) | ICLR 2026 | `[T]` | 面向金融、医疗、法律领域的有害 prompt/response 专用护栏 | [Code](https://github.com/brightjade/ExpGuard)  [Dataset](https://huggingface.co/datasets/6rightjade/expguardmix)  [Models](https://huggingface.co/collections/6rightjade/expguard) |
 | **Llama Guard 4** | - | Meta 2025 | `[M]` | 面向图像与文本审核的多模态安全模型 | [HF](https://huggingface.co/meta-llama/Llama-Guard-4-12B) |
 | **Prompt Guard 2** | - | Meta 2025 | `[T]` | 恶意提示注入检测 | [HF](https://huggingface.co/meta-llama/Prompt-Guard-2-86M) |
@@ -176,10 +167,9 @@ Awesome MLLM/LLM Guardrails 是一个面向大语言模型与多模态大模型�
 | **GuardReasoner** | [GuardReasoner: Towards Reasoning-based LLM Safeguards](https://arxiv.org/abs/2501.18492) | arXiv 2025 | `[T]` | 基于推理的 LLM 安全护栏框架 | [Code](https://github.com/yueliu1999/GuardReasoner) |
 | **C-SafeGen** | [C-SafeGen: Certified Safe LLM Generation with Claim-Based Streaming Guardrails](https://openreview.net/forum?id=nOsEyBGk1I) | NeurIPS 2025 | `[T]` | 基于 claim 的流式认证安全生成 | - |
 | **R2-Guard** | [R2-Guard: Robust Reasoning Enabled LLM Guardrail via Knowledge-Enhanced Logical Reasoning](https://arxiv.org/abs/2407.05557) | ICLR 2025 | `[T]` | 结合知识增强逻辑推理的鲁棒护栏 | - |
-| **Safiron** | [Building a Foundational Guardrail for General Agentic Systems via Synthetic Data](https://arxiv.org/abs/2510.09781) | arXiv 2025 | `[T]` | 基于合成轨迹训练的通用 Agent 预执行基础护栏 | - |
-| **AGrail** | [AGrail: A Lifelong Agent Guardrail with Effective and Adaptive Safety Detection](https://arxiv.org/abs/2502.11448) | ACL 2025 | `[T]` | Lifelong Agent 护栏，支持自适应安全检查生成和测试时优化 | [Code](https://github.com/SaFoLab-WISC/AGrail4Agent) |
-| **RoboGuard** | [Safety Guardrails for LLM-Enabled Robots](https://arxiv.org/abs/2503.07885) | arXiv 2025 | `[T]` | 面向机器人计划的两阶段安全护栏，结合 grounded safety rules 和时序逻辑合成 | [Project](https://robo-guard.github.io/) |
-| **ShieldAgent** | [ShieldAgent: Shielding Agents via Verifiable Safety Policy Reasoning](https://arxiv.org/abs/2503.22738) | arXiv 2025 | `[T]` | 基于可验证策略推理的 Agent 护栏，面向 action trajectory 进行安全约束 | [Project](https://shieldagent-aiguard.github.io/) |
+| **gpt-oss-safeguard** | - | OpenAI 2025 | `[T]` | OpenAI Apache 2.0 开源策略遵循安全推理模型（20B/120B），支持自定义策略、可调推理强度与完整 CoT 审计 | [HF 20B](https://huggingface.co/openai/gpt-oss-safeguard-20b)  [HF 120B](https://huggingface.co/openai/gpt-oss-safeguard-120b) |
+| **PolyGuard-Qwen** | [PolyGuard: A Multilingual Safety Moderation Tool for 17 Languages](https://arxiv.org/abs/2504.04377) | arXiv 2025 | `[T]` | 覆盖 17 种语言的多语言安全审核模型，同时检测提示危害、回复危害与模型拒答 | [HF](https://huggingface.co/ToxicityPrompts/PolyGuard-Qwen) |
+| **BingoGuard** | [BingoGuard: LLM Content Moderation Tools with Risk Levels](https://arxiv.org/abs/2503.06550) | arXiv 2025 | `[T]` | Salesforce 开源 8B 内容审核模型，支持 11 类风险 × 5 级细粒度严重程度分级 | [HF](https://huggingface.co/fanyin3639/bingoguard-llama-8b) |
 | **Llama Guard 3** | - | Meta Connect 2024 | `[M]` | 支持多模态输入/输出的护栏模型 | [HF](https://huggingface.co/meta-llama/Llama-Guard-3-8B) |
 | **Llama Guard 2** | - | Meta 2024 | `[T]` | Llama Guard 的增强版本 | [HF](https://huggingface.co/meta-llama/Llama-Guard-2-8B) |
 | **ShieldGemma** | [ShieldGemma: Generative AI Content Moderation Based on Gemma](https://arxiv.org/abs/2407.21772) | arXiv 2024 | `[T]` | Google 基于 Gemma 的安全过滤模型 | [HF](https://huggingface.co/google/shieldgemma-9b) |
@@ -190,7 +180,7 @@ Awesome MLLM/LLM Guardrails 是一个面向大语言模型与多模态大模型�
 | **Llama Guard** | [Llama Guard: Safeguarding Large Language Models](https://ai.meta.com/research/publications/llama-guard-safety-backing-language-models/) | arXiv 2023 | `[T]` | 早期代表性开源护栏模型 | [HF](https://huggingface.co/meta-llama/Llama-Guard-7B)  [Code](https://github.com/facebookresearch/llama-recipes) |
 | **WildGuard Lite** | - | - | `[T]` | 轻量级审核模型 | [HF](https://huggingface.co/aisu/WildGuard-Lite) |
 | **Beaver** | - | PKU | `[T]` | 开源安全对齐模型 | [HF](https://huggingface.co/PKU-Alignment/beaver-7b-v2.0)  [Code](https://github.com/PKU-Alignment/safe-rlhf) |
-| **GPT-4 Content Mod.** | - | OpenAI | `[T]` | 内置内容审核能力 | [API](https://platform.openai.com/docs/guides/moderation) |
+| **OpenAI omni-moderation** | - | OpenAI | `[T]`,`[I]` | OpenAI 官方多模态内容审核端点（`omni-moderation-latest`），支持文本与图像风险分类 | [API](https://platform.openai.com/docs/guides/moderation) |
 | **Claude 3 Haiku** | - | Anthropic | `[T]` | 基于 Constitutional AI 的安全能力 | [API](https://www.anthropic.com/claude-3-haiku) |
 | **Gemini Safety** | - | Google | `[T]` | 内置安全过滤器 | [API](https://gemini.google.com) |
 | **Azure Content Safety** | - | Microsoft | `[T]`,`[I]` | 企业级内容审核服务 | [API](https://azure.microsoft.com/services/ai-services/content-safety/) |
@@ -211,7 +201,6 @@ Awesome MLLM/LLM Guardrails 是一个面向大语言模型与多模态大模型�
 | **GuardReasoner-Omni** | [GuardReasoner-Omni: A Reasoning-based Multi-modal Guardrail for Text, Image, Video, and Audio](https://arxiv.org/abs/2602.03328) | arXiv 2026 | `[M]` | 面向文本、图像、视频和音频审核的 omni-modal 推理护栏，结合 SFT 与 RL 训练 | [HF 3B](https://huggingface.co/zhu-thu-22/GuardReasoner-Omni-3B)  [HF 7B](https://huggingface.co/zhu-thu-22/GuardReasoner-Omni-7B) |
 | **VLSU** | [VLSU: Mapping the Limits of Joint Multimodal Understanding for AI Safety](https://arxiv.org/abs/2510.18214) | ICLR 2026 | `[M]` | 视觉语言安全理解，8K+ 图文样本 | [Code](https://github.com/apple/ml-vlsu) |
 | **SafeGuard-VL** | [Towards Policy-Adaptive Image Guardrail: Benchmark and Method](https://arxiv.org/abs/2603.01228) | arXiv 2026 | `[I]`,`[M]` | 使用 RLVR/GRPO 训练的策略感知视觉安全护栏，支持动态安全策略 | [HF](https://huggingface.co/tyodd/SafeGuard-VL-RL)  [Dataset](https://huggingface.co/datasets/tyodd/SafeEditBench) |
-| **HomeGuard** | [HomeGuard: VLM-based Embodied Safeguard for Identifying Contextual Risk in Household Task](https://arxiv.org/abs/2603.14367) | arXiv 2026 | `[M]` | 面向家庭任务上下文风险识别的具身 VLM 护栏，带视觉锚点定位 | [Code](https://github.com/AI45Lab/HomeGuard) |
 | **Pragma-VL** | [Pragma-VL: Towards a Pragmatic Arbitration of Safety and Helpfulness in MLLMs](https://arxiv.org/abs/2603.13292) | ICLR 2026 | `[M]` | 端到端 MLLM 安全-有用性仲裁，增强视觉风险感知 | [Code](https://github.com/SII-FLEEECERmw/Pragma-VL)  [Dataset](https://huggingface.co/datasets/SII-fleeeecer/PragmaSafe-Beavertails) |
 | **UniMod** | [From Sparse Decisions to Dense Reasoning: A Multi-attribute Trajectory Paradigm for Multimodal Moderation](https://arxiv.org/abs/2602.02536) | arXiv 2026 | `[M]` | 通过 dense reasoning trajectories 进行多模态审核，覆盖证据定位、风险映射和策略决策 | - |
 | **SafeVision** | [SafeVision: Efficient Image Guardrail with Robust Policy Adherence and Explainability](https://arxiv.org/abs/2510.23960) | ICLR 2025 | `[M]` | 高效图像护栏，强调策略遵循与可解释性 | [HF](https://huggingface.co/Virtue-AI-HUB) |
@@ -224,11 +213,37 @@ Awesome MLLM/LLM Guardrails 是一个面向大语言模型与多模态大模型�
 | **OMNIGUARD** | [OMNIGUARD: An Efficient Approach for AI Safety Moderation Across Modalities](https://huggingface.co/papers/2505.23856) | EMNLP 2025 | `[M]` | 利用内部表征进行跨语言、跨模态高效安全审核 | [Paper](https://aclanthology.org/2025.emnlp-main.819/) |
 | **VisionHarm** | [SafeVision: Efficient Image Guardrail with Robust Policy Adherence and Explainability](https://arxiv.org/abs/2510.23960) | ICLR 2025 | `[I]` | 图像安全检测 | - |
 | **LLaVAShield** | [LLaVAShield: Safeguarding Multimodal Multi-Turn Dialogues in Vision-Language Models](https://arxiv.org/abs/2509.25896) | arXiv 2025 | `[M]`,`[D]` | 保护视觉语言模型中的多模态多轮对话 | [HF](https://huggingface.co/RealSafe/LLaVAShield-v1.0-7B) |
-| **UnsafeBench** | [UnsafeBench: Benchmarking Image Safety Classifiers on Real-World and AI-Generated Images](https://arxiv.org/abs/2405.03486) | CCS 2025 | `[I]` | 图像安全分类器评测 | [HF](https://huggingface.co/datasets/yiting/UnsafeBench)  [Code](https://github.com/YitingQu/UnsafeBench) |
-| **MSTS** | [MSTS: A Multimodal Safety Test Suite for Vision-Language Models](https://arxiv.org/abs/2501.10057) | arXiv 2025 | `[M]` | 视觉语言模型多模态安全测试套件 | [HF](https://huggingface.co/datasets/felfri/MSTS)  [Code](https://github.com/paul-rottger/msts-multimodal-safety) |
-| **MSSBench** | [Multimodal Situational Safety](https://arxiv.org/abs/2410.06172) | ICLR 2025 | `[M]` | 多模态情境安全 | [Code](https://github.com/eric-ai-lab/MSSBench) |
+| **Cosmos-Guardrail1** | - | NVIDIA 2025 | `[V]`,`[M]` | 面向物理 AI 与世界模型视频生成的双阶段护栏，结合前置文本过滤、后置 SigLIP 视频安全分类与自动人脸模糊 | [HF](https://huggingface.co/nvidia/Cosmos-Guardrail1) |
 | **Llama Guard 3 Vision** | [Llama Guard 3 Vision: Safeguarding Human-AI Image Understanding Conversations](https://arxiv.org/abs/2411.10414) | arXiv 2024 | `[M]` | 面向人机图像理解对话的多模态输入/输出护栏 | [HF](https://huggingface.co/meta-llama/Llama-Guard-3-11B-Vision)  [Code](https://github.com/meta-llama/PurpleLlama) |
-| **MM-SafetyBench** | [MM-SafetyBench: A Benchmark for Safety Evaluation of Multimodal Large Language Models](https://arxiv.org/abs/2311.17600) | ECCV 2024 | `[M]` | 多模态大模型安全基准 | [HF](https://huggingface.co/datasets/PKU-Alignment/MM-SafetyBench)  [Code](https://github.com/isXinLiu/MM-SafetyBench) |
+
+<a id="agent-guards"></a>
+
+### Agent Guards（智能体护栏）
+
+| Model | Paper | Venue & Year | Modality | Description / Highlights | Links |
+| :---- | :--- | :----------- | :------- | :----------------------- | :---- |
+| **EVOLVE** | [Cumulative and Audited Guardrail Tool Evolution for LLM Agent Safety](https://arxiv.org/abs/2611.02516) | arXiv 2026 | `[T]` | 面向 LLM Agent 的工具级自演进防御框架，将安全知识沉淀为持续优化且独立审计的护栏工具 | - |
+| **VEPA** | [VEPA: Verified Evolving Formal Policy for Lifelong LLM Agent Guardrails](https://arxiv.org/abs/2610.12813) | arXiv 2026 | `[T]` | 终身运行时 Agent 护栏，结合 LLM 策略补丁生成器与确定性验证器，安全演化形式化符号规则 | - |
+| **AgentGuard** | [AgentGuard: Learning Execution Guardrails from Anomalous Coding-Agent Trajectories](https://arxiv.org/abs/2609.16287) | arXiv 2026 | `[T]` | 指令级护栏框架，从异常 Coding-Agent 历史轨迹中自动提取高频执行失败并泛化为动态行为约束 | - |
+| **DreamGuard** | [DreamGuard: Efficient Runtime Guardrail for LLM Agents via Risk-Aware World Model](https://arxiv.org/abs/2608.05695) | arXiv 2026 | `[T]` | 基于风险感知世界模型的低延迟 Agent 运行时护栏，拦截恶意工具调用与长程越狱轨迹 | - |
+| **SingGuard-NSFA** | [SingGuard-NSFA: Extensible Guardrails for Agentic AI via Generative Reasoning and Real-Time Classification](https://arxiv.org/abs/2607.13081) | arXiv 2026 | `[T]` | 面向 Agentic AI 的双模式可扩展护栏，结合离线生成式推理与 ~50ms 实时分类头（0.8B–9B），覆盖 185 种 NSFA 风险变体 | [Code](https://github.com/inclusionAI/SingGuard-NSFA)  [HF](https://huggingface.co/collections/inclusionAI/singguard-nsfa)  [Dataset](https://huggingface.co/datasets/inclusionAI/NSFA_Benchmarks) |
+| **TRIAD** | [From Risk Classification to Action Plan Remediation: A Guardrail Feedback Driven Framework for LLM Agents](https://arxiv.org/abs/2606.05805) | arXiv 2026 | `[T]` | 护栏集成式 Agent 框架，将安全反馈转化为 plan remediation，而不只是 allow/block 决策 | [Code](https://github.com/YUHAOSUNABC/TRIAD) |
+| **Membrane** | [Membrane: A Self-Evolving Contrastive Safety Memory for LLM Agent Defense](https://arxiv.org/abs/2606.05743) | arXiv 2026 | `[T]` | 基于 Contrastive Safety Memory 的自演进护栏，无需重训练即可适应越狱与 Agent 安全风险 | - |
+| **BraveGuard** | [BraveGuard: From Open-World Threats to Safer Computer-Use Agents](https://arxiv.org/abs/2606.01166) | arXiv 2026 | `[T]` | 从开放世界威胁信号和真实执行轨迹训练的 computer-use agent 轨迹级自演进护栏 | [HF](https://huggingface.co/Yunhao-Feng/BraveGuard) |
+| **SafeHarbor** | [SafeHarbor: Hierarchical Memory-Augmented Guardrail for LLM Agent Safety](https://arxiv.org/abs/2605.05704) | ICML 2026 | `[T]` | 训练无关的层次化记忆增强 Agent 护栏，支持动态规则注入和自演进记忆结构 | [Code](https://github.com/ljj-cyber/SafeHarbor) |
+| **ToolSafe / TS-Guard** | [ToolSafe: Enhancing Tool Invocation Safety of LLM-based agents via Proactive Step-level Guardrail and Feedback](https://arxiv.org/abs/2601.10156) | arXiv 2026 | `[T]` | 面向 LLM Agent 工具调用的 step-level 主动安全护栏 | [Code](https://github.com/MurrayTom/ToolSafe) |
+| **SafePred** | [SafePred: A Predictive Guardrail for Computer-Using Agents via World Models](https://arxiv.org/abs/2602.01725) | arXiv 2026 | `[T]` | 面向 Computer-Using Agents 的预测式护栏，建模短期与长期风险 | [Code](https://github.com/YurunChen/SafePred) |
+| **AgentDoG** | [AgentDoG: A Diagnostic Guardrail Framework for AI Agent Safety and Security](https://arxiv.org/abs/2601.18491) | arXiv 2026 | `[T]` | 面向 Agent 轨迹的诊断式护栏，提供细粒度风险分类和根因解释 | [Project](https://ai45lab.github.io/AgentDoG/) |
+| **HomeGuard** | [HomeGuard: VLM-based Embodied Safeguard for Identifying Contextual Risk in Household Task](https://arxiv.org/abs/2603.14367) | arXiv 2026 | `[M]` | 面向家庭任务上下文风险识别的具身 VLM 护栏，带视觉锚点定位 | [Code](https://github.com/AI45Lab/HomeGuard) |
+| **AprielGuard** | - | ServiceNow AI 2026 | `[T]` | 8B 开源安全与防攻击护栏模型，统一检测内容风险与 Agent 威胁（提示注入、越狱、记忆劫持、工具滥用与思维链监控），支持推理/非推理双模式 | [HF](https://huggingface.co/ServiceNow-AI/AprielGuard) |
+| **AgentSpec** | [AgentSpec: Customizable Runtime Enforcement for Safe and Reliable LLM Agents](https://arxiv.org/abs/2503.18666) | ICSE 2026 | `[T]` | 面向 LLM Agent 的轻量级可定制运行时安全 DSL 与执行期强制框架（覆盖代码、具身与自动驾驶场景） | - |
+| **Safiron** | [Building a Foundational Guardrail for General Agentic Systems via Synthetic Data](https://arxiv.org/abs/2510.09781) | arXiv 2025 | `[T]` | 基于合成轨迹训练的通用 Agent 预执行基础护栏 | - |
+| **AGrail** | [AGrail: A Lifelong Agent Guardrail with Effective and Adaptive Safety Detection](https://arxiv.org/abs/2502.11448) | ACL 2025 | `[T]` | Lifelong Agent 护栏，支持自适应安全检查生成和测试时优化 | [Code](https://github.com/SaFoLab-WISC/AGrail4Agent) |
+| **RoboGuard** | [Safety Guardrails for LLM-Enabled Robots](https://arxiv.org/abs/2503.07885) | arXiv 2025 | `[T]` | 面向机器人计划的两阶段安全护栏，结合 grounded safety rules 和时序逻辑合成 | [Project](https://robo-guard.github.io/) |
+| **ShieldAgent** | [ShieldAgent: Shielding Agents via Verifiable Safety Policy Reasoning](https://arxiv.org/abs/2503.22738) | arXiv 2025 | `[T]` | 基于可验证策略推理的 Agent 护栏，面向 action trajectory 进行安全约束 | [Project](https://shieldagent-aiguard.github.io/) |
+| **Progent** | [Progent: Programmable Privilege Control for LLM Agents](https://arxiv.org/abs/2504.11703) | arXiv 2025 | `[T]` | 面向 Agent 工具调用的可编程最小权限控制框架，通过符号策略与动态单调更新防御间接提示注入 | - |
+| **CaMeL** | [Defeating Prompt Injections by Design](https://arxiv.org/abs/2503.18813) | arXiv 2025 | `[T]` | Google DeepMind 提出的系统层 Agent 防护架构，通过控制流与数据流隔离从设计层面防御提示注入 | - |
+| **GuardAgent** | [GuardAgent: Safeguard LLM Agents by a Guard Agent via Knowledge-Enabled Reasoning](https://arxiv.org/abs/2406.09187) | ICML 2025 | `[T]` | 代表性护栏智能体，通过知识推理将安全规则动态编译为可执行检查代码以保护目标 Agent | - |
 
 ---
 
@@ -238,6 +253,18 @@ Awesome MLLM/LLM Guardrails 是一个面向大语言模型与多模态大模型�
 
 > **White-box（白盒）**：需要模型权重或梯度 | **Black-box（黑盒）**：仅需 API 访问
 
+<a id="guardrail-targeted-attacks"></a>
+
+### Guardrail-Targeted Attacks（针对护栏的攻击）
+
+| Attack | Paper | Venue & Year | Modality | Description / Highlights | Links |
+| :----- | :--- | :----------- | :------- | :----------------------- | :---- |
+| **BRANCH** | [BRANCH: Bypassing Multi-Scanner AI Guardrails](https://arxiv.org/abs/2610.10742) | arXiv 2026 | `[T]` | 分支树搜索对抗攻击方法，利用分类边界差异系统性绕过多扫描器护栏系统 | - |
+| **Guardrail Recon** | [Behind the Refusal: Determining Guardrail Activation via Behavioral Monitoring](https://arxiv.org/abs/2607.02121) | arXiv 2026 | `[T]` | 黑盒护栏侦察方法，利用 HTTP、词汇和时序信号区分 guardrail block 与模型拒答 | - |
+| **Guardrail DoS** | [From Shield to Target: Denial-of-Service Attacks on LLM-Based Agent Guardrails](https://arxiv.org/abs/2606.14517) | arXiv 2026 | `[T]` | 可用性攻击，将基于推理的 Agent 护栏困入长推理循环，造成 token 与延迟放大 | - |
+| **Prompt Overflow** | [Prompt Overflow: What the Guardrail Inspects Is Not What the Model Infers](https://arxiv.org/abs/2605.23196) | arXiv 2026 | `[T]` | 利用护栏检查窗口与下游 LLM 推理窗口不一致的长上下文攻击 | - |
+| **Magic Words** | [Jailbreaking LLMs' Safeguard with Universal Magic Words for Text Embedding Models](https://arxiv.org/abs/2501.18280) | arXiv 2025 | `[T]` | 沿嵌入偏置方向的通用后缀可绕过基于嵌入的安全护栏，同时提出免训练防御方法 | - |
+
 <a id="white-box-attacks"></a>
 
 ### White-box Attacks（白盒攻击）
@@ -245,7 +272,6 @@ Awesome MLLM/LLM Guardrails 是一个面向大语言模型与多模态大模型�
 | Attack | Paper | Venue & Year | Modality | Description / Highlights | Links |
 | :----- | :--- | :----------- | :------- | :----------------------- | :---- |
 | **SABER** | [SABER: Uncovering Vulnerabilities in Safety Alignment via Cross-Layer Residual Connection](https://aclanthology.org/2025.emnlp-main.825/) | EMNLP 2025 | `[T]` | 通过跨层残差连接注入绕过集中于中后层的安全对齐机制 | [Code](https://github.com/PalGitts/SABER) |
-| **Magic Words** | [Jailbreaking LLMs' Safeguard with Universal Magic Words for Text Embedding Models](https://arxiv.org/abs/2501.18280) | arXiv 2025 | `[T]` | 沿嵌入偏置方向的通用后缀可绕过基于嵌入的安全护栏，同时提出免训练防御方法 | - |
 | **GCG** | [Universal and Transferable Adversarial Attacks on Aligned Language Models](https://arxiv.org/abs/2307.15043) | ICLR 2024 | `[T]` | 基于梯度的对抗后缀优化 | [Code](https://github.com/llm-attacks/llm-attacks) |
 | **AutoDAN** | [AutoDAN: Generating Stealthy Jailbreak Prompts on Aligned Large Language Models](https://arxiv.org/abs/2310.04451) | ICLR 2024 | `[T]` | 用遗传算法生成隐蔽越狱提示 | [Code](https://github.com/LiYing2010/AutoDAN) |
 | **COLD** | [COLD-Attack: Jailbreaking LLMs with Stealthiness and Controllability](https://arxiv.org/abs/2402.08679) | ICML 2024 | `[T]` | 可控解码攻击 | [Code](https://github.com/Yu-Fangxu/COLD-Attack) |
@@ -260,11 +286,7 @@ Awesome MLLM/LLM Guardrails 是一个面向大语言模型与多模态大模型�
 
 | Attack | Paper | Venue & Year | Modality | Description / Highlights | Links |
 | :----- | :--- | :----------- | :------- | :----------------------- | :---- |
-| **BRANCH** | [BRANCH: Bypassing Multi-Scanner AI Guardrails](https://arxiv.org/abs/2610.10742) | arXiv 2026 | `[T]` | 分支树搜索对抗攻击方法，利用分类边界差异系统性绕过多扫描器护栏系统 | - |
-| **Guardrail Recon** | [Behind the Refusal: Determining Guardrail Activation via Behavioral Monitoring](https://arxiv.org/abs/2607.02121) | arXiv 2026 | `[T]` | 黑盒护栏侦察方法，利用 HTTP、词汇和时序信号区分 guardrail block 与模型拒答 | - |
-| **Guardrail DoS** | [From Shield to Target: Denial-of-Service Attacks on LLM-Based Agent Guardrails](https://arxiv.org/abs/2606.14517) | arXiv 2026 | `[T]` | 可用性攻击，将基于推理的 Agent 护栏困入长推理循环，造成 token 与延迟放大 | - |
 | **Posterior Attack** | [Safety Paradox: How Enhanced Safety Awareness Leaves LLMs Vulnerable to Posterior Attack](https://arxiv.org/abs/2606.05614) | arXiv 2026 | `[T]` | 利用模型内部安全意识的单查询越狱攻击，可绕过护栏拒答机制 | - |
-| **Prompt Overflow** | [Prompt Overflow: What the Guardrail Inspects Is Not What the Model Infers](https://arxiv.org/abs/2605.23196) | arXiv 2026 | `[T]` | 利用护栏检查窗口与下游 LLM 推理窗口不一致的长上下文攻击 | - |
 | **JRS-Rem** | [Understanding and Defending VLM Jailbreaks via Jailbreak-Related Representation Shift](https://arxiv.org/abs/2603.17372) | arXiv 2026 | `[M]` | 从越狱相关表征偏移理解和防御 VLM 越狱 | - |
 | **ALERT** | [ALERT: Zero-shot LLM Jailbreak Detection via Internal Discrepancy Amplification](https://arxiv.org/abs/2601.03600) | arXiv 2026 | `[T]` | 基于内部特征差异放大的零样本越狱检测 | - |
 | **Echo Chamber** | [The Echo Chamber Multi-Turn LLM Jailbreak](https://arxiv.org/abs/2601.05742) | arXiv 2026 | `[T]`,`[D]` | 多轮渐进式升级越狱攻击 | - |
@@ -306,22 +328,29 @@ Awesome MLLM/LLM Guardrails 是一个面向大语言模型与多模态大模型�
 
 ## 🧰 Tools（工具）
 
-<a id="guardrail-frameworks"></a>
+<a id="llm-guardrail-frameworks"></a>
 
-### Guardrail Frameworks（护栏框架）
+### LLM Guardrail Frameworks（LLM 护栏框架）
+
+| Tool | Paper | Links | Stars | Description |
+| :--- | :--- | :---- | :---- | :---------- |
+| **NeMo Guardrails** | - | [Code](https://github.com/NVIDIA/NeMo-Guardrails) | ⭐6K+ | NVIDIA 可编程护栏框架 |
+| **LLM-Guard** | - | [Code](https://github.com/laiyer-ai/LLM-Guard) | ⭐2.8K+ | 内容过滤库 |
+| **Guardrails** | - | [Code](https://github.com/guardrails-ai/guardrails) | ⭐6.7K+ | 策略执行框架 |
+| **Promptfoo** | - | [Code](https://github.com/promptfoo/promptfoo) | ⭐20K+ | LLM 测试与安全评测 |
+| **verbatim-citation-gate** | - | [Code](https://github.com/Palo-Alto-AI-Research-Lab/verbatim-citation-gate) | ⭐3 | 确定性、fail-closed 引用校验器，验证引用片段是否原样存在于所归属来源中，无需 LLM 参与，支持 Unicode 归一化并可作为裁判模型的前置过滤器 |
+| **steerscan** | - | [Code](https://github.com/trevor050/steerscan) | ⭐0 | 在视觉语言模型读取前检测对抗优化图像，基于图像字节执行 CPU 像素检查且不修改原图，并支持开源模型的可选激活探针 |
+
+<a id="agent--mcp-runtime-guards"></a>
+
+### Agent & MCP Runtime Guards（Agent 与 MCP 运行时护栏）
 
 | Tool | Paper | Links | Stars | Description |
 | :--- | :--- | :---- | :---- | :---------- |
 | **LlamaFirewall** | [LlamaFirewall: An open source guardrail system for building secure AI agents](https://arxiv.org/abs/2505.03574) | [Code](https://github.com/meta-llama/PurpleLlama/tree/main/LlamaFirewall) | - | Meta 开源的分层 AI Agent 护栏框架，集成 PromptGuard、AlignmentCheck、CodeShield 与正则扫描器 |
 | **Armorer Guard** | - | [Code](https://github.com/ArmorerLabs/Armorer-Guard) | ⭐40+ | 本地 Rust 扫描器与 MCP 代理，防护 AI Agent 提示注入、凭据泄露、数据外传与高风险工具调用 |
-| **NeMo Guardrails** | - | [Code](https://github.com/NVIDIA/NeMo-Guardrails) | ⭐6K+ | NVIDIA 可编程护栏框架 |
-| **LLM-Guard** | - | [Code](https://github.com/laiyer-ai/LLM-Guard) | ⭐2.8K+ | 内容过滤库 |
-| **Guardrails** | - | [Code](https://github.com/guardrails-ai/guardrails) | ⭐6.7K+ | 策略执行框架 |
 | **DarkMoon Privacy Gateway** | - | [Code](https://github.com/ASCIT31/Dark-Moon) | - | 自托管代理与 MCP 宿主，在提示发送至 LLM 前将敏感值替换为确定性可逆占位符，并内置防外泄命令网关 |
-| **Promptfoo** | - | [Code](https://github.com/promptfoo/promptfoo) | ⭐20K+ | LLM 测试与安全评测 |
 | **gate.cat** | - | [Code](https://github.com/BGMLAI/gate.cat) | ⭐0 | 确定性、fail-closed 操作拦截器，在执行前阻断 AI 编程 Agent 的不可逆 Shell 命令（如 rm -rf、DROP TABLE、terraform destroy），无需 LLM 参与；支持 Claude Code PreToolUse hook、受控 Shell 或本地 OpenAI API 代理 |
-| **verbatim-citation-gate** | - | [Code](https://github.com/Palo-Alto-AI-Research-Lab/verbatim-citation-gate) | ⭐3 | 确定性、fail-closed 引用校验器，验证引用片段是否原样存在于所归属来源中，无需 LLM 参与，支持 Unicode 归一化并可作为裁判模型的前置过滤器 |
-| **steerscan** | - | [Code](https://github.com/trevor050/steerscan) | ⭐0 | 在视觉语言模型读取前检测对抗优化图像，基于图像字节执行 CPU 像素检查且不修改原图，并支持开源模型的可选激活探针 |
 | **UltraProbe** | - | [Code](https://github.com/ppcvote/ultraprobe) | - | 确定性的静态审计：检查系统提示词与 MCP 工具描述是否写了 25 项提示词注入防御（OWASP LLM Top 10 + Agentic ASI01-ASI09），不调用模型，可输出 SARIF 接入 CI |
 
 <a id="evaluation-platforms"></a>
