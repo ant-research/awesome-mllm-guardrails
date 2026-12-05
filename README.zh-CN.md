@@ -43,19 +43,30 @@ Awesome MLLM/LLM Guardrails 是一个面向大语言模型、多模态大模型�
 
 > Last updated: 2026-12-05
 
+<!-- 首页展示上限：20 条事件，含末尾 2 条团队成果置顶 -->
+
 - 2026-12-02 · [欧盟 AI 法案（EU AI Act）现有生成式 AI 内容标识与检测合规期限生效](https://ai-act-service-desk.ec.europa.eu/en/faq)
+- 2026-12 · [OpenAI、Anthropic、Google、Meta、Microsoft、Apple、Amazon、Cloudflare 与 Oracle 联合发声，呼吁加速迁移至 NIST 后量子密码（PQC）标准](https://www.anthropic.com/)
 - 2026-12 · [NeurIPS 2026 举办 AIWILD（开放环境智能体安全）、Multi-Agent Security Workshop 及 "Challenge the Guardrails" 现场对抗挑战](https://neurips.cc/)
 - 2026-11 · [PGuard 提出嵌入骨干 MLLM 内部的原生流式插件护栏，实现低延迟 token 级多模态防护](https://arxiv.org/abs/2611.01102)
+- 2026-11-06 · [新加坡 CSA、GovTech 与 IMDA 联合发布《安全使用个人 AI 智能体：消费者须知》](https://www.csa.gov.sg/)
+- 2026-10-15 · [工信部网安局与中国信通院等发布《工业和信息化领域人工智能安全评测框架（2026 版）》，覆盖大模型、智能体与具身智能](https://www.miit.gov.cn/)
 - 2026-10 · [Omni-UBench 发布 18.3 万+ 样本全模态护栏评测基准，覆盖文本、图像、音频与视频](https://arxiv.org/abs/2610.31713)
+- 2026-09-15 · [Apple 推出 Reference Image，构建可验证摄影溯源机制](https://security.apple.com/blog/apple-reference-image/)
+- 2026-09-07 · [最高人民法院发布涉人工智能纠纷裁判意见](https://www.court.gov.cn/zixun/xiangqing/511101.html)
 - 2026-09 · [网安标委（中央网信办指导）发布《人工智能安全治理框架 3.0》，重点扩展至自主智能体（Agent）安全治理](https://www.cac.gov.cn/)
+- 2026-08 · [Linux Foundation 旗下 Open Secure AI Alliance（NVIDIA、Cisco、CrowdStrike、Hugging Face 等）推进面向 Agentic AI 的安全情报共享机制 SAFE](https://www.nvidia.com/)
 - 2026-08 · [DEF CON 2026 开设 AI Agent Security Masterclass，OWASP AppSec 同步推出 MCP 与智能体安全实战 CTF](https://defcon.org/)
 - 2026 · [OWASP 发布《Top 10 for Agentic Applications (2026)》（ASI01–ASI10），定义目标劫持、工具滥用与记忆投毒等核心风险](https://genai.owasp.org/)
 - 2026 · [Google 开源 Capsem，为 AI 编程 Agent 与 MCP 工具调用提供硬件级虚拟机沙箱隔离](https://github.com/google/capsem)
 - 2026 · [IBM 发布 Granite Guardian 4.1（8B），新增自定义规则（BYOC）与思考/快速分类混合模式](https://huggingface.co/ibm-granite/granite-guardian-4.1-8b)
 - 2026 · [ServiceNow AI 开源 AprielGuard（8B），统一覆盖内容安全与 Agent 威胁检测](https://huggingface.co/ServiceNow-AI/AprielGuard)
+- 2025-09-01 · [《人工智能生成合成内容标识办法》正式施行](https://www.cac.gov.cn/2025-03/14/c_1743654684782215.htm)
 - 2025 · [OpenAI 以 Apache 2.0 协议开源 gpt-oss-safeguard（20B/120B）策略遵循型安全推理模型](https://huggingface.co/openai/gpt-oss-safeguard-20b)
 - [⭐️ 蚂蚁 inclusionAI 开源 SingProbe：复用基座模型隐藏态的内生 token 级护栏（开销 <0.5%，支持 SGLang/vLLM）](https://github.com/inclusionAI/SingProbe)
 - [⭐️ 蚂蚁 inclusionAI 开源 SingGuard 与 SingGuard-NSFA：策略自适应多模态与 Agentic AI 护栏模型族](https://github.com/inclusionAI/Sing-Guard)
+
+**[查看全部近期热点 →](./docs/hot-events.md)**
 
 ---
 
