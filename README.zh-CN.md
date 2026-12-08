@@ -164,6 +164,7 @@ Awesome MLLM/LLM Guardrails 是一个面向大语言模型、多模态大模型�
 
 | Model | Paper | Venue & Year | Modality | Description / Highlights | Links |
 | :---- | :--- | :----------- | :------- | :----------------------- | :---- |
+| **HaloGuard 2.0** | [HaloGuard 2.0: An Open-Weights Constitutional Output Guard for Multilingual Response Safety](https://arxiv.org/abs/2611.02134) | arXiv 2026 | `[T]` | 三个 0.8B 开放权重护栏模型（Apache 2.0）：英文与 17 种语言的输出护栏在回复流式生成时逐 token 打分，确认有害即可中止输出；另含一个输入护栏 | [HF](https://huggingface.co/collections/astroware/haloguard-20) |
 | **CASCADE** | [CASCADE Against Jailbreaks: Combination Across Stages with Controlled Attack-Defense Evaluation](https://arxiv.org/abs/2609.21793) | arXiv 2026 | `[T]` | 系统研究输入护栏、改写模块与输出护栏在阶段内及跨阶段组合的统一攻防评测框架 | - |
 | **HE-Guardrail** | [HE-Guardrail: A Homomorphic Guardrail Against Jailbreak Attacks for Encrypted Large Language Model Inference](https://arxiv.org/abs/2609.21484) | arXiv 2026 | `[T]` | 隐私保护护栏，可在同态加密 LLM 推理过程中完全基于密文执行越狱检测 | - |
 | **SingProbe** | [SingProbe Technical Report](https://arxiv.org/abs/2608.30703) | arXiv 2026 | `[T]` | 开源内生式护栏框架，复用冻结基座 LLM 解码隐藏态并通过轻量 token 级探针（额外开销 <0.5%）实时监测意图、安全与幻觉风险，支持 SGLang/vLLM 集成 | [Code](https://github.com/inclusionAI/SingProbe)  [HF](https://huggingface.co/inclusionAI) |
