@@ -370,6 +370,7 @@ Contributions are welcome. If you find missing papers, datasets, models, or tool
 | **DarkMoon Privacy Gateway** | - | [Code](https://github.com/ASCIT31/Dark-Moon) | - | Self-hosted proxy and MCP host that tokenizes sensitive values into deterministic reversible placeholders before prompts reach the LLM, with an anti-exfiltration command gateway |
 | **gate.cat** | - | [Code](https://github.com/BGMLAI/gate.cat) | ⭐0 | Deterministic, fail-closed action veto that blocks irreversible shell commands (rm -rf, DROP TABLE, terraform destroy) from AI coding agents before they run, with no LLM in the veto path; runs as a Claude Code PreToolUse hook, gated shell, or local OpenAI-API proxy |
 | **UltraProbe** | - | [Code](https://github.com/ppcvote/ultraprobe) | - | Deterministic static audit of system prompts and MCP tool descriptions for 25 prompt-injection defenses (OWASP LLM Top 10 + Agentic ASI01-ASI09), with no LLM calls; SARIF output for CI |
+| **Predict-then-Compile** | [Predict-then-Compile: Deterministic Policy Compilation for Auditable, Policy-Swappable Guardrails on AI Agent Actions](https://doi.org/10.5281/zenodo.24619315) | [Code](https://github.com/sudheervallandas/predict-then-compile) [Demo](https://huggingface.co/spaces/sudheervallandas/predict-then-compile) | ⭐0 | Deterministic compiler that applies a versioned YAML policy to a typed risk record of an agent action and returns the intervention plus the fired rules 
 
 ### Evaluation Platforms
 
