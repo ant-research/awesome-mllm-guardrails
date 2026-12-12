@@ -370,6 +370,7 @@ Contributions are welcome. If you find missing papers, datasets, models, or tool
 | **DarkMoon Privacy Gateway** | - | [Code](https://github.com/ASCIT31/Dark-Moon) | - | Self-hosted proxy and MCP host that tokenizes sensitive values into deterministic reversible placeholders before prompts reach the LLM, with an anti-exfiltration command gateway |
 | **gate.cat** | - | [Code](https://github.com/BGMLAI/gate.cat) | ⭐0 | Deterministic, fail-closed action veto that blocks irreversible shell commands (rm -rf, DROP TABLE, terraform destroy) from AI coding agents before they run, with no LLM in the veto path; runs as a Claude Code PreToolUse hook, gated shell, or local OpenAI-API proxy |
 | **UltraProbe** | - | [Code](https://github.com/ppcvote/ultraprobe) | - | Deterministic static audit of system prompts and MCP tool descriptions for 25 prompt-injection defenses (OWASP LLM Top 10 + Agentic ASI01-ASI09), with no LLM calls; SARIF output for CI |
+| **Agent Reliability Analyzer** | - | [Code](https://github.com/trustabl/agent-reliability-analyzer) | ⭐90+ | Deterministic static scanner for AI agent and MCP server code that flags reliability and security misconfigurations (e.g. HTTP calls with no timeout, unrestricted tool grants), with no LLM and no code upload, then applies suggested fixes as targeted edits; JSON/SARIF output for CI and a local MCP server |
 
 ### Evaluation Platforms
 

@@ -406,6 +406,7 @@ Awesome MLLM/LLM Guardrails 是一个面向大语言模型、多模态大模型�
 | **DarkMoon Privacy Gateway** | - | [Code](https://github.com/ASCIT31/Dark-Moon) | - | 自托管代理与 MCP 宿主，在提示发送至 LLM 前将敏感值替换为确定性可逆占位符，并内置防外泄命令网关 |
 | **gate.cat** | - | [Code](https://github.com/BGMLAI/gate.cat) | ⭐0 | 确定性、fail-closed 操作拦截器，在执行前阻断 AI 编程 Agent 的不可逆 Shell 命令（如 rm -rf、DROP TABLE、terraform destroy），无需 LLM 参与；支持 Claude Code PreToolUse hook、受控 Shell 或本地 OpenAI API 代理 |
 | **UltraProbe** | - | [Code](https://github.com/ppcvote/ultraprobe) | - | 确定性的静态审计：检查系统提示词与 MCP 工具描述是否写了 25 项提示词注入防御（OWASP LLM Top 10 + Agentic ASI01-ASI09），不调用模型，可输出 SARIF 接入 CI |
+| **Agent Reliability Analyzer** | - | [Code](https://github.com/trustabl/agent-reliability-analyzer) | ⭐90+ | 确定性的静态扫描器：检查 AI Agent 与 MCP 服务器代码中的可靠性与安全配置问题（如无超时的 HTTP 调用、不受限制的工具授权），不调用模型、不上传代码，并以定向编辑的方式应用修复建议；可输出 JSON/SARIF 接入 CI，也可作为本地 MCP 服务器运行 |
 
 <a id="evaluation-platforms"></a>
 
