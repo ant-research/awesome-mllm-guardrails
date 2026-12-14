@@ -419,6 +419,7 @@ Awesome MLLM/LLM Guardrails 是一个面向大语言模型、多模态大模型�
 | **Helicone** | - | LLM 可观测性平台 |
 | **Guardrails Hub** | - | 预置护栏策略库 |
 | [**AgentLeak**](https://github.com/yagobski/agentleak) | - | 本地 Python SDK/CLI，用于 AI Agent 隐私泄露测试，支持工具调用、共享内存、Agent 间消息与日志的执行轨迹分析、确定性风险评分及 CI 门禁 |
+| [**Hermes Jailbench 发布决策示例**](https://github.com/hermes-labs-ai/hermes-jailbench/blob/main/docs/synthetic-release-decision.md) | - | 用实例说明缺少一项拒答评测判定如何改变 CI 发布决策 |
 
 ---
 
