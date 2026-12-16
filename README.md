@@ -360,6 +360,7 @@ Contributions are welcome. If you find missing papers, datasets, models, or tool
 | **Promptfoo** | - | [Code](https://github.com/promptfoo/promptfoo) | ⭐20K+ | LLM testing and safety evaluation |
 | **verbatim-citation-gate** | - | [Code](https://github.com/Palo-Alto-AI-Research-Lab/verbatim-citation-gate) | ⭐3 | Deterministic, fail-closed citation check that verifies a quoted span literally appears in the source it was attributed to, returning found/misattributed/not_found with no LLM in the verification path; Unicode-aware normalization, usable as a pre-filter ahead of a judge model |
 | **steerscan** | - | [Code](https://github.com/trevor050/steerscan) | ⭐0 | Detects adversarially optimized images before a vision-language model reads them, using a CPU pixel check on the image bytes that never modifies the image; optional activation probe for open-weight models |
+| **takhrij** | - | [Code](https://github.com/codercor/takhrij) | ⭐3 | Deterministic, zero-LLM Rust/WASM citation & scripture guardrail (CLI, 10 read-only MCP tools, SARIF 2.1.0 CI) verifying quotes verbatim across 21,218 Quranic/classical Arabic hadith records (`0.35 ms` p50, `0.00%` false-verify across `150/150` standard & `52/52` adversarial benchmarks) |
 
 ### Agent & MCP Runtime Guards
 
