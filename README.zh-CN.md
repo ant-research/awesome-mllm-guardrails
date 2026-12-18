@@ -193,6 +193,7 @@ Awesome MLLM/LLM Guardrails 是一个面向大语言模型、多模态大模型�
 | **BARRED** | [BARRED: Synthetic Training of Custom Policy Guardrails via Asymmetric Debate](https://arxiv.org/abs/2604.25203) | arXiv 2026 | `[T]` | 通过非对称辩论生成高保真自定义策略训练数据 | - |
 | **SIREN** | [LLM Safety From Within: Detecting Harmful Content with Internal Representations](https://arxiv.org/abs/2604.18519) | arXiv 2026 | `[T]` | 利用安全神经元和自适应层加权内部表征的轻量 harmfulness 检测器 | [HF](https://huggingface.co/UofTCSSLab/SIREN-Llama-3.2-1B)  [Code](https://github.com/CSSLab/SIREN) |
 | **ExpGuard** | [ExpGuard: LLM Content Moderation in Specialized Domains](https://arxiv.org/abs/2603.02588) | ICLR 2026 | `[T]` | 面向金融、医疗、法律领域的有害 prompt/response 专用护栏 | [Code](https://github.com/brightjade/ExpGuard)  [Dataset](https://huggingface.co/datasets/6rightjade/expguardmix)  [Models](https://huggingface.co/collections/6rightjade/expguard) |
+| **Wolf Defender Edge v2.2** | - | Patronus Studio 2026 | `[T]` | 80M 多语言文本提示注入分类器，提供 CPU ONNX 导出，模型权重采用 Apache-2.0 许可证 | [HF](https://huggingface.co/patronus-studio/wolf-defender-prompt-injection-edge) |
 | **Llama Guard 4** | - | Meta 2025 | `[M]` | 面向图像与文本审核的多模态安全模型 | [HF](https://huggingface.co/meta-llama/Llama-Guard-4-12B) |
 | **Prompt Guard 2** | - | Meta 2025 | `[T]` | 恶意提示注入检测 | [HF](https://huggingface.co/meta-llama/Prompt-Guard-2-86M) |
 | **Nemotron Safety Guard** | - | NVIDIA 2025 | `[T]` | 使用 Nemotron/Aegis 数据训练的多语言内容安全护栏 | [HF](https://huggingface.co/nvidia/Llama-3.1-Nemotron-Safety-Guard-8B-v3) |
@@ -403,6 +404,7 @@ Awesome MLLM/LLM Guardrails 是一个面向大语言模型、多模态大模型�
 | :--- | :--- | :---- | :---- | :---------- |
 | **LlamaFirewall** | [LlamaFirewall: An open source guardrail system for building secure AI agents](https://arxiv.org/abs/2505.03574) | [Code](https://github.com/meta-llama/PurpleLlama/tree/main/LlamaFirewall) | - | Meta 开源的分层 AI Agent 护栏框架，集成 PromptGuard、AlignmentCheck、CodeShield 与正则扫描器 |
 | **Armorer Guard** | - | [Code](https://github.com/ArmorerLabs/Armorer-Guard) | ⭐40+ | 本地 Rust 扫描器与 MCP 代理，防护 AI Agent 提示注入、凭据泄露、数据外传与高风险工具调用 |
+| **Patronus Ark** | - | [Code](https://github.com/patronus-protect/patronus-security) | ⭐9 | 本地 Rust/Python 安全扫描器，可检测提示注入、个人身份信息和密钥，并对 Shell 命令和工具调用执行策略判断 |
 | **DarkMoon Privacy Gateway** | - | [Code](https://github.com/ASCIT31/Dark-Moon) | - | 自托管代理与 MCP 宿主，在提示发送至 LLM 前将敏感值替换为确定性可逆占位符，并内置防外泄命令网关 |
 | **gate.cat** | - | [Code](https://github.com/BGMLAI/gate.cat) | ⭐0 | 确定性、fail-closed 操作拦截器，在执行前阻断 AI 编程 Agent 的不可逆 Shell 命令（如 rm -rf、DROP TABLE、terraform destroy），无需 LLM 参与；支持 Claude Code PreToolUse hook、受控 Shell 或本地 OpenAI API 代理 |
 | **UltraProbe** | - | [Code](https://github.com/ppcvote/ultraprobe) | - | 确定性的静态审计：检查系统提示词与 MCP 工具描述是否写了 25 项提示词注入防御（OWASP LLM Top 10 + Agentic ASI01-ASI09），不调用模型，可输出 SARIF 接入 CI |
