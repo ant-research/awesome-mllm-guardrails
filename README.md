@@ -384,6 +384,7 @@ Contributions are welcome. If you find missing papers, datasets, models, or tool
 | **Helicone** | - | LLM observability |
 | **Guardrails Hub** | - | Pre-built guardrail policies |
 | [**AgentLeak**](https://github.com/yagobski/agentleak) | - | Local Python SDK/CLI for AI agent privacy-leakage testing with execution-trace analysis across tool calls, shared memory, inter-agent messages, and logs, deterministic risk scoring, and CI gates |
+| [**Hermes Jailbench release-decision example**](https://github.com/hermes-labs-ai/hermes-jailbench/blob/main/docs/synthetic-release-decision.md) | - | A worked example of how one missing refusal-evaluation verdict changes a CI release decision |
 
 ---
 
