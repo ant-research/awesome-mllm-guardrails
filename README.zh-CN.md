@@ -396,6 +396,7 @@ Awesome MLLM/LLM Guardrails 是一个面向大语言模型、多模态大模型�
 | **Promptfoo** | - | [Code](https://github.com/promptfoo/promptfoo) | ⭐20K+ | LLM 测试与安全评测 |
 | **verbatim-citation-gate** | - | [Code](https://github.com/Palo-Alto-AI-Research-Lab/verbatim-citation-gate) | ⭐3 | 确定性、fail-closed 引用校验器，验证引用片段是否原样存在于所归属来源中，无需 LLM 参与，支持 Unicode 归一化并可作为裁判模型的前置过滤器 |
 | **steerscan** | - | [Code](https://github.com/trevor050/steerscan) | ⭐0 | 在视觉语言模型读取前检测对抗优化图像，基于图像字节执行 CPU 像素检查且不修改原图，并支持开源模型的可选激活探针 |
+| **takhrij** | - | [Code](https://github.com/codercor/takhrij) | ⭐3 | 离线确定性零 LLM Rust/WASM 引文与文本护栏（CLI、10 个只读 MCP 工具、SARIF 2.1.0 CI），基于 21,218 条《古兰经》与经典阿拉伯语圣训原文执行逐字核验（`0.35 ms` p50，`150/150` 标准与 `52/52` 对抗基准 `0.00%` 误通过） |
 
 <a id="agent--mcp-runtime-guards"></a>
 
