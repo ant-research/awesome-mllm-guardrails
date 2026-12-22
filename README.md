@@ -39,28 +39,28 @@ Contributions are welcome. If you find missing papers, datasets, models, or tool
 
 ## 🔥 Hot Events
 
-> Last updated: 2026-12-06
+> Last updated: 2026-12-22
 
 <!-- Homepage limit: 20 guardrail-focused events, including the two team highlights at the end. -->
 
+- 2026-12 · [MetaGrail introduces a training-free LLM agent guardrail via meta-reasoning over a structured security knowledge base](https://arxiv.org/abs/2612.28644)
+- 2026-12 · [Long-Horizon Security, Short-Horizon Benchmarks critically reviews 100+ AI agent guardrail evaluation benchmarks](https://arxiv.org/abs/2612.26529)
+- 2026-12 · [SafeServe secures LLM agents via introspective serving, exposing hidden states and page-level attention inside CUDA graphs for low-overhead guardrails](https://arxiv.org/abs/2612.25579)
+- 2026-12 · [PreGuard & ImplicitHarmBench (10K prompts) target contextual implicit malicious prompts via pre-LLM structured knowledge guardrails](https://arxiv.org/abs/2612.23078)
+- 2026-12 · [SoK: Mapping LLM Agent Guardrails Against Real-World Incidents systematizes runtime guardrails against real-world agent security failures](https://arxiv.org/abs/2612.06023)
 - 2026-12 · [NeurIPS 2026 hosts AIWILD (Agents in the Wild: Safety, Security, and Beyond), Multi-Agent Security Workshop, and "Challenge the Guardrails"](https://neurips.cc/)
+- 2026-11 · [MindGuard2 (35B-A3B) introduces short-reasoning structured harm assessment for mental health safety](https://arxiv.org/abs/2611.33263)
 - 2026-11 · [Budgeted Safety Verification introduces hidden-state budgeted guardrails for real-time streaming video generation](https://arxiv.org/abs/2611.27268)
-- 2026-11 · [PGuard introduces native, streaming, plug-in guardrails embedded inside backbone MLLMs](https://arxiv.org/abs/2611.01102)
-- 2026-11 · [EVOLVE proposes cumulative, independently audited tool-level guardrail evolution for LLM agents](https://arxiv.org/abs/2611.02516)
+- 2026-11 · [PGuard introduces native, streaming, plug-in guardrails embedded inside backbone MLLMs](https://arxiv.org/abs/2611.02791)
+- 2026-11 · [HaloGuard 2.0 releases three Apache-2.0 0.8B streaming output and input constitutional guard models across 17 languages](https://arxiv.org/abs/2611.02134)
 - 2026-10-15 · [MIIT Cybersecurity Bureau & CAICT publish the AI Safety Evaluation Framework (2026 Edition) covering LLM, agent, and embodied safety testing](https://www.miit.gov.cn/)
 - 2026-10 · [Omni-UBench releases 183K+ sample omni-modal guardrail benchmark across text, image, audio, and video](https://arxiv.org/abs/2610.31713)
 - 2026-10 · [BRANCH demonstrates tree-search adversarial bypasses against multi-scanner AI guardrail systems](https://arxiv.org/abs/2610.10742)
-- 2026-10 · [raxIT Labs launches Decision Models as Guardrails, benchmarking 19 guardrail systems on ~10K checks across accuracy and cost](https://github.com/raxITlabs/decision-models-as-guardrails)
 - 2026-09 · [TC260 (under CAC) publishes AI Safety Governance Framework 3.0 extending safety governance and runtime risk controls to AI agents](https://www.cac.gov.cn/)
-- 2026-09 · [InGuard (Alibaba-AAIG) proposes generalized inner-pipeline guardrails for safe text-to-image generation](https://arxiv.org/abs/2609.13988)
-- 2026-08 · [Open Secure AI Alliance (Linux Foundation, NVIDIA, Cisco, CrowdStrike, Hugging Face) advances Shared AI Findings Exchange (SAFE) for agentic guardrails](https://www.nvidia.com/)
 - 2026 · [OWASP publishes Top 10 for Agentic Applications (2026) (ASI01–ASI10) and Agent Control Standard (ACS) for runtime guardrail enforcement](https://genai.owasp.org/)
 - 2026 · [Google open-sources Capsem, a hardware-isolated VM sandbox and MCP guardrail for AI coding agents](https://github.com/google/capsem)
-- 2026 · [IBM releases Granite Guardian 4.1 (8B) with Bring Your Own Criteria (BYOC) and hybrid thinking mode](https://huggingface.co/ibm-granite/granite-guardian-4.1-8b)
-- 2026 · [ServiceNow AI open-sources AprielGuard (8B) unifying content safety and agentic security guardrail detection](https://huggingface.co/ServiceNow-AI/AprielGuard)
-- 2025 · [OpenAI open-sources gpt-oss-safeguard (20B/120B) policy-following safety reasoning guard models under Apache 2.0](https://huggingface.co/openai/gpt-oss-safeguard-20b)
-- 2025 · [Alibaba releases Qwen3Guard (Gen & Stream, 0.6B–8B) for 119-language and token-level streaming safety guardrails](https://github.com/QwenLM/Qwen3Guard)
-- 2025 · [Meta releases Llama Guard 4 (12B), Prompt Guard 2, and LlamaFirewall for multimodal and agentic guardrails](https://github.com/meta-llama/PurpleLlama/tree/main/LlamaFirewall)
+- 2026 · [IBM releases Granite Guardian 4.1 (8B) and ServiceNow AI open-sources AprielGuard (8B) for enterprise and agentic guardrails](https://huggingface.co/ibm-granite/granite-guardian-4.1-8b)
+- 2025 · [OpenAI open-sources gpt-oss-safeguard (20B/120B), Alibaba releases Qwen3Guard, and Meta releases Llama Guard 4 & LlamaFirewall](https://huggingface.co/openai/gpt-oss-safeguard-20b)
 - [⭐️ inclusionAI open-sources SingProbe: intrinsic token-level LLM guardrail reusing frozen hidden states (<0.5% overhead, SGLang/vLLM)](https://github.com/inclusionAI/SingProbe)
 - [⭐️ inclusionAI open-sources SingGuard & SingGuard-NSFA: policy-adaptive multimodal and agentic AI guardrail families](https://github.com/inclusionAI/Sing-Guard)
 
@@ -76,6 +76,7 @@ Contributions are welcome. If you find missing papers, datasets, models, or tool
 
 | Benchmark | Paper | Venue & Year | Modality | Description / Highlights | Links |
 | :-------- | :--- | :----------- | :------- | :----------------------- | :---- |
+| **ImplicitHarmBench** | [PreGuard: Pre-LLM Guardrails for Implicit Malicious Detection](https://arxiv.org/abs/2612.23078) | arXiv 2026 | `[T]` | 10K-prompt benchmark across 9 harm categories specifically targeting contextual implicit malicious prompts | - |
 | **Decision Models as Guardrails** | - | raxIT Labs 2026 | `[T]` | Open benchmark of 19 guardrail systems (18 decision models such as Jev, Clef, the Perplexity and OpenAI Decisions APIs and the Strands Deciders, plus Amazon Bedrock Guardrails) on the same ~10K checks across 8 use cases, scored on accuracy and cost | [Dataset](https://huggingface.co/datasets/raxITLabs/decision-models-as-guardrails), [Leaderboard](https://dm-as-guardrails.raxitlabs.com), [GitHub](https://github.com/raxITlabs/decision-models-as-guardrails) |
 | **CS-Guard** | [CS-Guard: Benchmarking LLM Guardrails for Code Generation Security](https://arxiv.org/abs/2609.09798) | arXiv 2026 | `[T]` | Modular three-layer taxonomy and benchmark evaluating LLM guardrails for code-generation security against malware prompts, jailbreaks, and fictional scenario attacks | - |
 | **SafePyramid** | [SafePyramid: A Hierarchical Benchmark for In-context Policy Guardrailing](https://arxiv.org/abs/2606.29887) | arXiv 2026 | `[T]`,`[D]` | Hierarchical in-context policy guardrailing benchmark with 1K multi-turn conversations, 3K application-specific policies, and 61K+ natural-language rules across three difficulty levels | - |
@@ -130,6 +131,7 @@ Contributions are welcome. If you find missing papers, datasets, models, or tool
 
 | Benchmark | Paper | Venue & Year | Modality | Description / Highlights | Links |
 | :-------- | :--- | :----------- | :------- | :----------------------- | :---- |
+| **Long-Horizon Security, Short-Horizon Benchmarks** | [Long-Horizon Security, Short-Horizon Benchmarks: A Critical Review of AI Agent Guardrail Evaluation](https://arxiv.org/abs/2612.26529) | arXiv 2026 | `[T]` | Critical review of 100+ agent safety and guardrail benchmarks analyzing the gap between contextual long-horizon agent security and snapshot evaluations | - |
 | **AI Coding Agent Runtime Security Benchmark** | - | HOL 2026 | `[T]` | Fixture-based runtime security benchmark covering 11 safety-critical coding-agent scenarios (220 deterministic rows, 4 comparator modes) across Codex CLI, Claude Code, Cursor, Gemini CLI, and OpenCode | [Benchmark](https://hol.org/guard/research/ai-coding-agent-runtime-security-benchmark) |
 | **Cautious Bench** | [The Guard That Cried Wolf: How Scary Names Make Agent Guardrails Refuse Legitimate Actions](https://arxiv.org/abs/2608.27009) | arXiv 2026 | `[T]` | Over-safety benchmark measuring name-superstition where execution-safety agent guardrails falsely refuse authorized actions containing alarming names | - |
 | **NSFA_Benchmarks** | [SingGuard-NSFA: Extensible Guardrails for Agentic AI via Generative Reasoning and Real-Time Classification](https://arxiv.org/abs/2607.13081) | arXiv 2026 | `[T]` | Multilingual agentic AI safety dataset and benchmark (93K+ samples) covering 185 operational risk variants mapped to CIA-triad and OWASP guidelines | [Dataset](https://huggingface.co/datasets/inclusionAI/NSFA_Benchmarks)  [Code](https://github.com/inclusionAI/SingGuard-NSFA) |
@@ -150,6 +152,9 @@ Contributions are welcome. If you find missing papers, datasets, models, or tool
 
 | Model | Paper | Venue & Year | Modality | Description / Highlights | Links |
 | :---- | :--- | :----------- | :------- | :----------------------- | :---- |
+| **PreGuard** | [PreGuard: Pre-LLM Guardrails for Implicit Malicious Detection](https://arxiv.org/abs/2612.23078) | arXiv 2026 | `[T]` | Pre-LLM guardrail incorporating external structured knowledge and reasoning paths as instrumental variables to detect contextual implicit malicious prompts | - |
+| **MindGuard2** | [What, Who, and When: Structured Harm Assessment for Mental Health Safety via Short Reasoning](https://arxiv.org/abs/2611.33263) | arXiv 2026 | `[T]` | 35B-A3B reasoning guard model trained with SFT and RL reasoning-length penalties for structured, context-dependent mental health safety assessment | - |
+| **Near-Free Streaming Safety Checks** | [Run One, Get Two: Near-Free Streaming Safety Checks for Local LLMs](https://arxiv.org/abs/2611.26975) | arXiv 2026 | `[T]` | Low-latency streaming safety check mechanism for local LLMs that performs concurrent moderation without doubling token-generation latency | - |
 | **HaloGuard 2.0** | [HaloGuard 2.0: An Open-Weights Constitutional Output Guard for Multilingual Response Safety](https://arxiv.org/abs/2611.02134) | arXiv 2026 | `[T]` | Family of three 0.8B open-weight guards (Apache 2.0): English and 17-language output guards that score every token of a reply as it streams, so an app can stop the stream once harm is confirmed, plus an input guard | [HF](https://huggingface.co/collections/astroware/haloguard-20) |
 | **CASCADE** | [CASCADE Against Jailbreaks: Combination Across Stages with Controlled Attack-Defense Evaluation](https://arxiv.org/abs/2609.21793) | arXiv 2026 | `[T]` | Systematic framework evaluating stage-internal and cross-stage guardrail combinations (input guards, rewrite modules, output guards) against jailbreaks | - |
 | **HE-Guardrail** | [HE-Guardrail: A Homomorphic Guardrail Against Jailbreak Attacks for Encrypted Large Language Model Inference](https://arxiv.org/abs/2609.21484) | arXiv 2026 | `[T]` | Privacy-preserving guardrail executing jailbreak detection entirely over homomorphically encrypted LLM inference | - |
@@ -213,7 +218,8 @@ Contributions are welcome. If you find missing papers, datasets, models, or tool
 | Model | Paper | Venue & Year | Modality | Description / Highlights | Links |
 | :---- | :--- | :----------- | :------- | :----------------------- | :---- |
 | **Budgeted Video Guard** | [Budgeted Safety Verification for Streaming Video Generation](https://arxiv.org/abs/2611.27268) | arXiv 2026 | `[V]` | Hidden-state budgeted safety verification for streaming video generation that selectively invokes heavy video-language oracles to minimize harmful frame exposure | - |
-| **PGuard** | [PGuard: A Native, Streaming, and Plug-in Guardrail for Multimodal Large Language Models](https://arxiv.org/abs/2611.01102) | arXiv 2026 | `[M]` | Native streaming plug-in guardrail embedded inside backbone MLLMs using intermediate representations and dynamic layer gating for low-latency token-level safety detection | - |
+| **CaseLaw** | [Case as Judge: A Policy-Decoupled Framework for Training-Free Content Moderation](https://arxiv.org/abs/2611.11812) | arXiv 2026 | `[M]` | Policy-decoupled, training-free multimodal content moderation framework mapping inputs to structured semantics for precedent-based retrieval and voting | - |
+| **PGuard** | [PGuard: A Native, Streaming, and Plug-in Guardrail for Multimodal Large Language Models](https://arxiv.org/abs/2611.02791) | arXiv 2026 | `[M]` | Native streaming plug-in guardrail embedded inside backbone MLLMs using intermediate representations and dynamic layer gating for low-latency token-level safety detection | - |
 | **InGuard** | [InGuard: Towards Generalized Inner Guardrail for Safe Text-to-Image Generation](https://arxiv.org/abs/2609.13988) | arXiv 2026 | `[I]`,`[M]` | Inner-pipeline text-to-image guardrail combining embedding risk classification, soft-gated asymmetric embedding adjustment (SAGE), and mid-denoising latent detection | - |
 | **SingGuard** | [SingGuard: A Policy-Adaptive Multimodal LLM Guardrail with Dynamic Reasoning](https://arxiv.org/abs/2606.22873) | arXiv 2026 | `[M]`,`[D]` | Policy-adaptive multimodal guardrail family with runtime policy input, rule-level triggering, and fast/hybrid/slow reasoning regimes | [Code](https://github.com/inclusionAI/Sing-Guard)  [HF](https://huggingface.co/collections/inclusionAI/sing-guard-6a142938e5600dd6066eb83f) |
 | **SafeLens** | [SafeLens: Deliberate and Efficient Video Guardrails with Fast-and-Slow Screening](https://arxiv.org/abs/2605.17610) | arXiv 2026 | `[V]` | Video guardrail framework with fast-and-slow screening, influence-filtered SafeWatch data, and test-time reasoning traces | - |
@@ -241,7 +247,12 @@ Contributions are welcome. If you find missing papers, datasets, models, or tool
 
 | Model | Paper | Venue & Year | Modality | Description / Highlights | Links |
 | :---- | :--- | :----------- | :------- | :----------------------- | :---- |
+| **MetaGrail** | [MetaGrail: An Agent Guardrail via Meta-Reasoning over Meta-Knowledge](https://arxiv.org/abs/2612.28644) | arXiv 2026 | `[T]` | Training-free agent guardrail harness coupling meta-reasoning with a structured Security Knowledge Base and test-time adaptation without manual policies | - |
+| **SafeServe** | [SafeServe: Securing LLM Agents via Introspective Serving](https://arxiv.org/abs/2612.25579) | arXiv 2026 | `[T]` | Programmable introspective serving runtime exposing hidden states and page-level attention inside static CUDA graphs for low-overhead agent guardrails | - |
+| **SoK: Agent Guardrails vs. Incidents** | [SoK: Mapping LLM Agent Guardrails Against Real-World Incidents](https://arxiv.org/abs/2612.06023) | arXiv 2026 | `[T]` | Systematization mapping runtime agent guardrails against real-world security incidents across agency, tort, privacy, and computer-misuse taxonomies | - |
+| **Guardrailing in Context** | [Guardrailing in Context: How Agentic Behavior with Policy Design Protects Users in Context](https://arxiv.org/abs/2612.02844) | arXiv 2026 | `[T]` | Domain-specific policy-driven agentic guardrails evaluated across humanitarian, financial, and social-engineering contexts | - |
 | **EVOLVE** | [Cumulative and Audited Guardrail Tool Evolution for LLM Agent Safety](https://arxiv.org/abs/2611.02516) | arXiv 2026 | `[T]` | Tool-level self-evolving defense framework that externalizes security knowledge into continuously refined and independently audited guardrail tools for LLM agents | - |
+| **Dependence-Aware Agent Safeguards** | [Dependence-Aware Risk Assessment and Optimal Design of AI-Agent Safeguard Systems](https://arxiv.org/abs/2611.00386) | arXiv 2026 | `[T]` | Dependence-aware risk assessment and optimal design framework for multi-component, sequentially layered AI-agent safeguard systems | - |
 | **VEPA** | [VEPA: Verified Evolving Formal Policy for Lifelong LLM Agent Guardrails](https://arxiv.org/abs/2610.12813) | arXiv 2026 | `[T]` | Lifelong runtime agent guardrail pairing an LLM-guided patch proposer with a deterministic verifier to evolve formal symbolic rules over typed agent events | - |
 | **AgentGuard** | [AgentGuard: Learning Execution Guardrails from Anomalous Coding-Agent Trajectories](https://arxiv.org/abs/2609.16287) | arXiv 2026 | `[T]` | Instruction-level guardrail that extracts recurring execution failures from anomalous coding-agent trajectories and generalizes them into dynamic behavioral constraints | - |
 | **DreamGuard** | [DreamGuard: Efficient Runtime Guardrail for LLM Agents via Risk-Aware World Model](https://arxiv.org/abs/2608.05695) | arXiv 2026 | `[T]` | Low-latency runtime guardrail using a risk-aware world model to intercept malicious tool-use and long-horizon agent trajectories | - |

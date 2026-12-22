@@ -1,6 +1,6 @@
 # 🔥 Hot Events Archive
 
-> Last updated: 2026-12-06
+> Last updated: 2026-12-22
 
 A chronological archive of notable **policy & standards**, **industry & open-weight guardrail releases**, and **research milestones** specifically focused on **LLM, MLLM, and AI Agent Guardrails**.
 
@@ -36,9 +36,17 @@ A chronological archive of notable **policy & standards**, **industry & open-wei
 
 ## 🎓 Research & Academic Guardrail Milestones
 
+- **2026-12** · [MetaGrail introduces a training-free LLM agent guardrail via meta-reasoning over a structured security knowledge base](https://arxiv.org/abs/2612.28644)
+- **2026-12** · [Long-Horizon Security, Short-Horizon Benchmarks critically reviews 100+ AI agent guardrail evaluation benchmarks](https://arxiv.org/abs/2612.26529)
+- **2026-12** · [SafeServe secures LLM agents via introspective serving inside static CUDA graphs](https://arxiv.org/abs/2612.25579)
+- **2026-12** · [PreGuard & ImplicitHarmBench (10K prompts) target contextual implicit malicious prompts via pre-LLM structured knowledge guardrails](https://arxiv.org/abs/2612.23078)
+- **2026-12** · [SoK: Mapping LLM Agent Guardrails Against Real-World Incidents systematizes runtime guardrails against real-world agent security failures](https://arxiv.org/abs/2612.06023)
 - **2026-12** · [NeurIPS 2026 hosts AIWILD (Agents in the Wild: Safety, Security, and Beyond), Multi-Agent Security Workshop, and "Challenge the Guardrails"](https://neurips.cc/)
+- **2026-11** · [MindGuard2 (35B-A3B) introduces short-reasoning structured harm assessment for mental health safety](https://arxiv.org/abs/2611.33263)
 - **2026-11** · [Budgeted Safety Verification introduces hidden-state budgeted guardrails for real-time streaming video generation](https://arxiv.org/abs/2611.27268)
-- **2026-11** · [PGuard introduces native, streaming, plug-in guardrails embedded inside backbone MLLMs](https://arxiv.org/abs/2611.01102)
+- **2026-11** · [CaseLaw proposes a policy-decoupled, training-free precedent-based multimodal content moderation framework](https://arxiv.org/abs/2611.11812)
+- **2026-11** · [PGuard introduces native, streaming, plug-in guardrails embedded inside backbone MLLMs](https://arxiv.org/abs/2611.02791)
+- **2026-11** · [HaloGuard 2.0 releases three Apache-2.0 0.8B streaming output and input constitutional guard models across 17 languages](https://arxiv.org/abs/2611.02134)
 - **2026-11** · [EVOLVE proposes cumulative, independently audited tool-level guardrail evolution for LLM agents](https://arxiv.org/abs/2611.02516)
 - **2026-10** · [Omni-UBench releases 183K+ sample omni-modal guardrail benchmark across text, image, audio, and video](https://arxiv.org/abs/2610.31713)
 - **2026-10** · [VEPA introduces verified evolving formal policy guardrails for lifelong LLM agent protection](https://arxiv.org/abs/2610.12813)
