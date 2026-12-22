@@ -423,6 +423,7 @@ Awesome MLLM/LLM Guardrails 是一个面向大语言模型、多模态大模型�
 | **UltraProbe** | - | [Code](https://github.com/ppcvote/ultraprobe) | - | 确定性的静态审计：检查系统提示词与 MCP 工具描述是否写了 25 项提示词注入防御（OWASP LLM Top 10 + Agentic ASI01-ASI09），不调用模型，可输出 SARIF 接入 CI |
 | **Predict-then-Compile** | [Predict-then-Compile: Deterministic Policy Compilation for Auditable, Policy-Swappable Guardrails on AI Agent Actions](https://doi.org/10.5281/zenodo.24619315) | [Code](https://github.com/sudheervallandas/predict-then-compile) [Demo](https://huggingface.co/spaces/sudheervallandas/predict-then-compile) | ⭐0 | 确定性策略编译器，将版本化 YAML 策略应用于 AI Agent 操作的类型化风险记录，并返回干预决策与触发规则 |
 | **Agent Reliability Analyzer** | - | [Code](https://github.com/trustabl/agent-reliability-analyzer) | ⭐90+ | 确定性的静态扫描器：检查 AI Agent 与 MCP 服务器代码中的可靠性与安全配置问题（如无超时的 HTTP 调用、不受限制的工具授权），不调用模型、不上传代码，并以定向编辑的方式应用修复建议；可输出 JSON/SARIF 接入 CI，也可作为本地 MCP 服务器运行 |
+| **antiRea** | - | [Code](https://github.com/dankezo/antiRea) | ⭐6 | 面向 AI Agent 的机器人滥用计量与建议式护栏：针对请求速率、工具调用模式等自动化滥用信号打分，并通过库、CLI 与 MCP 服务器返回 allow/challenge/block 决策（非提示注入检测器） |
 
 <a id="evaluation-platforms"></a>
 
