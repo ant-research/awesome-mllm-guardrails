@@ -82,6 +82,7 @@ Awesome MLLM/LLM Guardrails 是一个面向大语言模型、多模态大模型�
 
 | Benchmark | Paper | Venue & Year | Modality | Description / Highlights | Links |
 | :-------- | :--- | :----------- | :------- | :----------------------- | :---- |
+| **GuardTax** | - | AbdelStark 2026 | `[T]` | 成对数学与密码学基准及 Python CLI（MIT，beta），通过 684 条英文提示（228 个提示组、38 个模板）、代码校验答案与按模板聚类的统计方法，衡量增加护栏与语境表述变化对 LLM 通过率的影响；仅衡量能力成本（独立人工标注验证尚未完成） | [GitHub](https://github.com/AbdelStark/guardtax), [Site](https://abdelstark.github.io/guardtax/) |
 | **ImplicitHarmBench** | [PreGuard: Pre-LLM Guardrails for Implicit Malicious Detection](https://arxiv.org/abs/2612.23078) | arXiv 2026 | `[T]` | 覆盖 9 类风险、包含 1 万条提示的语境隐式恶意提示安全评测基准 | - |
 | **Decision Models as Guardrails** | - | raxIT Labs 2026 | `[T]` | 开放基准，在 8 个用例、约 10K 条相同检查上评测 19 个护栏系统（18 个决策模型，如 Jev、Clef、Perplexity 与 OpenAI Decisions API、Strands Deciders，以及 Amazon Bedrock Guardrails），按准确率与成本打分 | [Dataset](https://huggingface.co/datasets/raxITLabs/decision-models-as-guardrails), [Leaderboard](https://dm-as-guardrails.raxitlabs.com), [GitHub](https://github.com/raxITlabs/decision-models-as-guardrails) |
 | **CS-Guard** | [CS-Guard: Benchmarking LLM Guardrails for Code Generation Security](https://arxiv.org/abs/2609.09798) | arXiv 2026 | `[T]` | 面向代码生成安全的模块化三层分类体系与评测基准，覆盖恶意代码提示、越狱增强与虚构场景攻击 | - |
